@@ -8,8 +8,8 @@
 <meta name="author" content="Pindo Tutuko">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css?v=7">
-<script src="/wp-content/themes/pindotutuko/assets/pt-bridge.js?v=7" defer></script>
-<script src="/wp-content/themes/pindotutuko/assets/pt-cite.js?v=7" defer></script>
+<script src="/wp-content/themes/pindotutuko/assets/pt-bridge.js?v=8" defer></script>
+<script src="/wp-content/themes/pindotutuko/assets/pt-cite.js?v=8" defer></script>
 </head>
 <body>
 <header class="top">
@@ -149,7 +149,7 @@
       <p class="note small">💬 Klik istilah bergaris titik (misalnya Tanean Lanjhang, kobhung, integrasi) untuk melihat penjelasan singkat dan rujukannya.</p>
       <p class="lead">Aplikasi ini membantu mahasiswa dan peneliti membaca permukiman tradisional Madura <em>Tanean Lanjhang</em> (juga ditulis <em>tanean lanjeng</em>, <em>taneyan lanjhang</em>, <em>tanian lanjang</em>) dengan dua lensa: <b>pola tatanan massa</b> menurut kajian arsitektur dan budaya Madura, dan <b>konfigurasi ruang</b> menurut teori sintaksis ruang (<em>space syntax</em>).</p>
 
-      <p class="note small">📘 Buku panduan akademik: <a href="panduan-tanean-lanjeng.pdf" target="_blank">Bahasa Indonesia (PDF)</a> · <a href="panduan-tanean-lanjeng-en.pdf" target="_blank">English (PDF)</a> — berisi rumus, contoh hitung tangan, indikator uji pola, latihan, dan daftar pustaka.</p>
+      <p class="note small">📘 Buku panduan akademik: <a href="panduan-tanean-lanjeng.pdf?v=1.4.1" target="_blank">Bahasa Indonesia (PDF)</a> · <a href="panduan-tanean-lanjeng-en.pdf?v=1.4.1" target="_blank">English (PDF)</a> — berisi rumus, contoh hitung tangan, indikator uji pola, latihan, dan daftar pustaka.</p>
 
       <h3>1. Apa itu Tanean Lanjhang?</h3>
       <p><em>Tanean</em> berarti halaman, <em>lanjhang/lanjang</em> berarti panjang. Tanean Lanjhang adalah sekelompok bangunan milik satu keluarga besar yang berjajar mengelilingi halaman bersama yang memanjang dari barat ke timur (Sattar, 2017; Tulistyantoro, 2005). Unsurnya meliputi rumah tinggal, kobhung, dapur, kandang, halaman, dan pagar hidup; lokasinya dekat dengan lahan garapan (Tulistyantoro, 2005; Maningtyas &amp; Gunawan, 2017).</p>
@@ -228,7 +228,17 @@
       <h3>6. Latihan</h3>
       <div class="quiz" id="quiz"></div>
 
-      <h3>7. Keterbatasan</h3>
+      <h3>7. Fitur aplikasi</h3>
+      <table class="formula">
+        <tr><td>Gaya denah / diagram</td><td>Tombol <b>Gaya</b> di toolbar Denah 2D. Gaya denah (bawaan) menggambar dinding tebal, pintu dengan busur ayun, teras bertiang, panggung kobhung/gudang, serta tanean berpola paving. Gaya diagram menampilkan kotak berwarna penuh.</td></tr>
+        <tr><td>Warna</td><td><b>Kedalaman</b>: skala terang → gelap (krem, kuning, hijau muda, toska, biru, nila, ungu tua). <b>Fungsi</b>: kobhung hijau tua, rumah terakota, teras jingga muda, dapur abu-abu batu, kandang cokelat, penampung air biru. <b>Integrasi</b>: biru rendah → merah tinggi.</td></tr>
+        <tr><td>Kondisi &amp; catatan lapangan</td><td>Panel Proyek: kondisi organisasi ruang kompleks (utuh/adaptif/terurai). Tab Uji pola: status lima prinsip ruang (bertahan/berubah/hilang). Keduanya ikut tersimpan dan diekspor.</td></tr>
+        <tr><td>Balon istilah</td><td>Klik istilah bergaris titik untuk penjelasan singkat dan rujukan yang dapat diklik (DOI/laman jurnal).</td></tr>
+        <tr><td>Simpan</td><td><em>Berkas → Simpan proyek (.json)</em> atau Ctrl+S; proyek juga tersimpan otomatis di browser. Buka kembali lewat <em>Berkas → Buka proyek</em>.</td></tr>
+        <tr><td>Ekspor laporan</td><td><em>Berkas → Ekspor</em> ke Word (.docx), Excel (.xlsx, lima lembar), atau PDF; berisi identitas, denah, tafsiran, tabel sintaksis ruang, uji pola, catatan lapangan, dan justified graph. Tersedia juga CSV dan PNG.</td></tr>
+      </table>
+
+      <h3>8. Keterbatasan</h3>
       <ul class="small">
         <li>Graf akses dibangun dari koneksi yang Anda tetapkan; hasil hanya seakurat data survei.</li>
         <li>Rumah dimodelkan sebagai dua ruang (teras + rumah). Jika ingin satu ruang, hapus teras dan hubungkan rumah langsung ke tanean.</li>
@@ -237,10 +247,10 @@
         <li>Impor DXF/DWG belum tersedia; ekspor denah ke JPG/PNG/SVG lalu jiplak sebagai latar.</li>
       </ul>
 
-      <h3>8. Cara mengutip aplikasi ini</h3>
+      <h3>9. Cara mengutip aplikasi ini</h3>
       <div class="cite" id="cite"></div>
 
-      <h3>9. Daftar pustaka</h3>
+      <h3>10. Daftar pustaka</h3>
       <ol class="refs">
         <li>Asikin, D., Antariksa, Wulandari, L. D., &amp; Rukmi, W. I. (2020). Space configuration as an adaptation element of Madurese migrant urban settlements in Malang. <em>Journal of Architecture and Urbanism</em>. https://doi.org/10.3846/jau.2019.6584</li>
         <li>Hasan, N. (2008). Kobung (bangunan tradisional pewaris nilai masyarakat Madura). <em>KARSA, 13</em>(1).</li>
@@ -263,6 +273,7 @@
 
     <div class="pane learn" data-pane="ver"><article>
       <h2>Riwayat versi</h2>
+      <div class="ver"><b>v1.4.1 · 8 Desember 2026</b>Buku panduan akademik (Indonesia &amp; Inggris) diperbarui: subbab gaya gambar dan warna, ekspor laporan dan balon istilah, serta Lampiran C daftar istilah dan rujukan. Tab Belajar ditambah bagian "Fitur aplikasi".</div>
       <div class="ver"><b>v1.4 · 8 Desember 2026</b>Ekspor laporan ke Word (.docx), Excel (.xlsx, lima lembar: ringkasan, analisis ruang, uji pola, akses, geometri), dan PDF, lengkap dengan denah, justified graph, tabel ukuran sintaksis ruang, uji pola, dan catatan lapangan. Simpan proyek dengan Ctrl+S. Setiap istilah di tab Belajar, Uji pola, tafsiran otomatis, langkah kerja, legenda, dan kepala tabel dapat diklik: balon menampilkan penjelasan dan rujukan yang dapat diklik (DOI/laman jurnal).</div>
       <div class="ver"><b>v1.3 · 8 Desember 2026</b>Denah tampil seperti gambar denah rumah (gaya "denah", bawaan): dinding tebal, bukaan pintu dengan daun dan busur ayun pada setiap akses, teras sebagai lantai terbuka bertiang, kobhung dan gudang dengan garis panggung, tanean dan akses masuk berpola paving/rumput. Warna kedalaman/fungsi/integrasi menjadi arsiran tipis. Gaya lama tetap tersedia sebagai "diagram".</div>
       <div class="ver"><b>v1.2 · 8 Desember 2026</b>Palet warna diganti agar lebih kontras: skala kedalaman berurutan terang → gelap (krem, kuning, hijau muda, toska, biru, nila, ungu tua), warna fungsi yang lebih tegas (kobhung hijau tua, rumah terakota, dapur abu-abu batu, kandang cokelat, penampung air biru), dan warna tulisan otomatis putih pada latar gelap.</div>
@@ -279,15 +290,15 @@
   </aside>
 </main>
 
-<a class="pt-home-link" id="ptGuideLocal" href="panduan-tanean-lanjeng.pdf" hidden>📘 Panduan</a>
+<a class="pt-home-link" id="ptGuideLocal" href="panduan-tanean-lanjeng.pdf?v=1.4.1" hidden>📘 Panduan</a>
 <div class="toast" id="toast" hidden></div>
 
-<script src="js/templates.js?v=7"></script>
-<script src="js/analysis.js?v=7"></script>
-<script src="js/view3d.js?v=7"></script>
-<script src="js/app.js?v=7"></script>
-<script src="js/export.js?v=1"></script>
-<script src="js/glossary.js?v=1"></script>
+<script src="js/templates.js?v=8"></script>
+<script src="js/analysis.js?v=8"></script>
+<script src="js/view3d.js?v=8"></script>
+<script src="js/app.js?v=8"></script>
+<script src="js/export.js?v=2"></script>
+<script src="js/glossary.js?v=2"></script>
 <script src="/wp-content/themes/pindotutuko/assets/pt-back.js?v=8" defer></script>
 </body>
 </html>

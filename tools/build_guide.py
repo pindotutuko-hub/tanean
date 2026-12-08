@@ -28,7 +28,7 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else 'panduan.pdf'
 D = json.load(open('/home/claude/guide/data.json'))
 IMG = '/home/claude/guide/img/'
 INK = colors.HexColor('#172033'); ACC = colors.HexColor('#9b4b33'); MUT = colors.HexColor('#5d6779')
-VER = '1.4'
+VER = '1.4.1'
 
 import re as _re
 def FX(t):
@@ -261,7 +261,12 @@ P(T('Panel Proyek memuat isian <b>kondisi organisasi ruang kompleks</b>: utuh (p
 P(T('4.5 Ekspor laporan dan balon istilah', '4.5 Report export and term balloons'), 'h2')
 P(T('Menu Berkas menyediakan ekspor laporan ke <b>Word (.docx)</b>, <b>Excel (.xlsx)</b>, dan <b>PDF</b>. Laporan memuat identitas proyek, kondisi organisasi ruang, statistik graf, gambar denah, tafsiran otomatis, tabel ukuran sintaksis ruang, hasil uji pola, catatan lapangan, dan justified graph. Berkas Excel berisi lima lembar: Ringkasan, Analisis ruang, Uji pola, Akses (graf), dan Geometri ruang, sehingga mudah digabung menjadi matriks lintas kasus. Setiap istilah bergaris titik di aplikasi dapat diklik untuk membuka balon penjelasan singkat beserta rujukan yang dapat diklik ke laman DOI atau jurnal.',
     'The File menu exports a report to <b>Word (.docx)</b>, <b>Excel (.xlsx)</b> and <b>PDF</b>. The report holds project details, spatial-organisation condition, graph statistics, the plan image, automatic interpretation, the space syntax table, pattern-test results, field notes and the justified graph. The Excel file has five sheets: Summary, Space analysis, Pattern test, Access (graph) and Geometry, ready to merge into cross-case matrices. Every dotted-underlined term in the app can be clicked to open a balloon with a short explanation and clickable references to the DOI or journal page.'))
-P(T('4.6 Model 3D dan tampak', '4.6 3D model and elevations'), 'h2')
+P(T('4.6 Gaya gambar dan warna', '4.6 Drawing style and colours'), 'h2')
+P(T('Tombol <b>Gaya</b> di toolbar Denah 2D memilih tampilan <b>denah</b> (bawaan) atau <b>diagram</b>. Gaya denah menggambar massa seperti denah rumah: dinding tebal, pintu dengan daun dan busur ayun pada setiap akses, teras sebagai lantai terbuka bertiang, garis panggung pada kobhung dan gudang, serta tanean dan akses masuk berpola paving/rumput. Gaya diagram menampilkan kotak berwarna penuh.',
+    'The <b>Style</b> button on the 2D Plan toolbar switches between the <b>plan</b> view (default) and the <b>diagram</b> view. The plan view draws buildings like a house plan: thick walls, a door leaf and swing arc on every access, terraces as open columned floors, stilt lines on the kobhung and storehouse, and paved or grassed tanean and entry. The diagram view shows solid coloured boxes.'))
+P(T('Tombol <b>Warna</b> memilih dasar pewarnaan: <b>kedalaman</b> (skala berurutan terang → gelap: krem, kuning, hijau muda, toska, biru, nila, ungu tua untuk depth 0, 1, 2, 3, …), <b>fungsi</b> (kobhung hijau tua, rumah terakota, teras jingga muda, dapur abu-abu batu, kandang cokelat, penampung air biru, tanean krem), atau <b>integrasi</b> (biru = rendah, kuning = sedang, merah = tinggi). Pada gaya denah, warna tampil sebagai arsiran tipis agar garis dinding dan pintu tetap dominan; pada gaya diagram, tulisan otomatis berwarna putih di atas warna gelap. Label ruang menyesuaikan ukuran kotak dan tingkat zoom; nama panjang dipecah menjadi beberapa baris, dan nama lengkap muncul saat kursor diarahkan ke ruang.',
+    'The <b>Colour</b> button picks the colouring basis: <b>depth</b> (a light → dark sequential scale: cream, yellow, light green, teal, blue, indigo, dark purple for depth 0, 1, 2, 3, …), <b>function</b> (kobhung dark green, house terracotta, terrace light orange, kitchen stone grey, stable brown, water reservoir blue, tanean cream) or <b>integration</b> (blue = low, yellow = medium, red = high). In the plan view colours appear as a light tint so walls and doors stay dominant; in the diagram view text turns white on dark fills. Room labels fit their box and the zoom level; long names wrap onto several lines and the full name appears on hover.'))
+P(T('4.7 Model 3D dan tampak', '4.7 3D model and elevations'), 'h2')
 P(T('Model 3D dibangkitkan langsung dari denah: dinding diekstrusi menurut tinggi baku per fungsi, atap pelana mengikuti sisi panjang massa, kobhung dan lumbung diangkat di atas panggung. Tampak selatan, utara, timur, barat, dan atas memakai proyeksi ortografis seperti gambar kerja. Model ini skematik dan tidak merekonstruksi tipe atap rumah Madura.',
     'The 3D model is generated from the plan: walls are extruded to a default height per function, gable roofs follow each building\'s long side, and the kobhung and granary are raised on stilts. South, north, east, west and top views use orthographic projection like working drawings. The model is schematic and does not reconstruct Madurese roof types.'))
 fig(IMG + '3d.png', 14.5, T('Gambar 4.2 Model 3D perspektif templat klasik.', 'Figure 4.2 Perspective 3D model of the classic template.'))
@@ -401,6 +406,7 @@ table([[T('Istilah', 'Term'), T('Arti', 'Meaning')],
       [5.2, 11.0])
 P(T('Lampiran B. Riwayat Versi', 'Appendix B. Version History'), 'h1')
 table([[T('Versi', 'Version'), T('Tanggal', 'Date'), T('Perubahan', 'Changes')],
+       ['1.4.1', T('8 Desember 2026', '8 December 2026'), T('Panduan diperbarui: gaya gambar dan warna (4.6), ekspor dan balon istilah (4.5), Lampiran C daftar istilah dan rujukan; tab Belajar ditambah bagian Fitur aplikasi.', 'Guide updated: drawing style and colours (4.6), export and term balloons (4.5), Appendix C list of terms and references; Learn tab gains an App features section.')],
        ['1.4', T('8 Desember 2026', '8 December 2026'), T('Ekspor laporan Word, Excel, PDF; simpan Ctrl+S; balon penjelasan istilah dengan rujukan yang dapat diklik.', 'Word, Excel and PDF report export; Ctrl+S save; term balloons with clickable references.')],
        ['1.3', T('8 Desember 2026', '8 December 2026'), T('Denah bergaya gambar arsitektur: dinding tebal, pintu dengan busur ayun, teras bertiang, tanean berpola paving; gaya diagram tetap tersedia.', 'Architectural plan style: thick walls, doors with swing arcs, columned terraces, paved tanean; the diagram style remains available.')],
        ['1.2', T('8 Desember 2026', '8 December 2026'), T('Palet warna lebih kontras: skala kedalaman terang → gelap, warna fungsi lebih tegas, tulisan putih otomatis pada latar gelap.', 'Higher-contrast palette: light → dark depth scale, stronger function colours, automatic white text on dark fills.')],
@@ -410,6 +416,15 @@ table([[T('Versi', 'Version'), T('Tanggal', 'Date'), T('Perubahan', 'Changes')],
        ['1.0', T('8 Desember 2026', '8 December 2026'), T('Rilis pertama: denah 2D, graf akses dan justified graph, tabel sintaksis ruang, uji pola tatanan massa (8 indikator), model 3D dan tampak, tiga templat, materi Belajar, cara mengutip, buku panduan akademik Indonesia dan Inggris.', 'First release: 2D plan, access graph and justified graph, space syntax table, mass-arrangement pattern test (8 indicators), 3D model and elevations, three templates, Learn material, citation guide, academic guidebook in Indonesian and English.')]],
       [1.6, 3.2, 11.4])
 P('', 'body')
+P(T('Lampiran C. Istilah dan Rujukan pada Balon Penjelasan', 'Appendix C. Terms and References in the Explanation Balloons'), 'h1')
+P(T('Daftar berikut sama dengan isi balon yang muncul saat istilah bergaris titik diklik di aplikasi. Tautan rujukan di aplikasi mengarah ke laman DOI atau jurnal yang tercantum di Daftar Pustaka.',
+    'The list below matches the balloons that open when a dotted-underlined term is clicked in the app. The balloon text in the app is in Indonesian; reference links point to the DOI or journal pages listed in the References.'))
+_G = json.load(open('/home/claude/guide/terms.json'))
+_short = {'hillier': 'Hillier & Hanson (1984)', 'tulis': 'Tulistyantoro (2005)', 'sattar': 'Sattar (2017)', 'heng': 'Heng & Kusuma (2013)', 'hasan': 'Hasan (2008)', 'humaidi': 'Humaidi (2020)', 'maning': 'Maningtyas & Gunawan (2017)', 'setiani': 'Setiani dkk. (2022)', 'santoso': 'Santoso & Setyabudi (2025)', 'ramadhani': 'Ramadhani dkk. (2024)', 'asikin': 'Asikin dkk. (2020)', 'safeyah': 'Safeyah dkk. (2018)'}
+_rows = [[T('Istilah', 'Term'), T('Penjelasan', 'Explanation (as shown in the app, Indonesian)'), T('Rujukan', 'References')]]
+for _t in _G['terms']:
+    _rows.append([_t['t'], _t['d'], '; '.join(_short[k] for k in _t['r']) or T('— (catatan peneliti)', '— (researcher note)')])
+table(_rows, [3.4, 9.0, 3.8])
 P(T('Dibuat oleh Pindo Tutuko', 'Created by Pindo Tutuko'), 'cap')
 
 doc.multiBuild(S)
