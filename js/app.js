@@ -7,7 +7,7 @@
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var NS = 'http://www.w3.org/2000/svg';
-  var VERSION = '1.5';
+  var VERSION = '1.6';
   var STORE = 'tanean-lanjeng-v1';
 
   var S = { name: '', address: '', north: 0, kondisi: '', prinsip: {}, rooms: [], links: [], underlay: null };
@@ -83,7 +83,7 @@
     var gr = el('pattern', { id: 'pvGrass', patternUnits: 'userSpaceOnUse', width: 1.2, height: 1.2 }, defs);
     el('path', { d: 'M0.2 0.5 l0.08 -0.18 l0.08 0.18 M0.8 1.0 l0.08 -0.18 l0.08 0.18', stroke: '#6f8f4e', 'stroke-width': 0.035, fill: 'none', opacity: 0.6 }, gr);
     G.ul = el('g', {}, svg); G.grid = el('g', { class: 'grid' }, svg); G.rooms = el('g', {}, svg);
-    G.links = el('g', {}, svg); G.over = el('g', {}, svg); G.north = el('g', { class: 'north' }, svg);
+    G.links = el('g', {}, svg); G.labels = el('g', { class: 'labels' }, svg); G.over = el('g', {}, svg); G.north = el('g', { class: 'north' }, svg);
   }
   function bbox() {
     if (!S.rooms.length) return { x0: 0, y0: 0, x1: 30, y1: 20 };
@@ -184,7 +184,6 @@
       fitText(t, W - 2 * pad, f, minFs);
     });
     if (showInfo) { var d = el('text', { class: 'rdepth', x: cx, y: y0 + lines.length * lh - fs * 0.1, 'font-size': ifs }, gl); d.textContent = infoTxt; fitText(d, W - 2 * pad, ifs, minFs * 0.9); }
-    var tt = el('title', {}, g); tt.textContent = r.name + ' — ' + info;
   }
   function edgeLine(a, b) { // garis akses dari tepi ke tepi (titik terdekat), bukan dari pusat ke pusat
     function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -195,7 +194,7 @@
     return [pa.x, pa.y, pb.x, pb.y];
   }
   function drawPlan() {
-    G.rooms.innerHTML = ''; G.links.innerHTML = ''; G.over.innerHTML = '';
+    G.rooms.innerHTML = ''; G.links.innerHTML = ''; G.over.innerHTML = ''; G.labels.innerHTML = '';
     S.rooms.forEach(function (r) {
       var f = FN[r.fn] || FN.lainnya, n = AN.nodes[r.id];
       var col = roomColor(r), arsi = ui.style === 'denah', open = !f.h;
@@ -212,7 +211,8 @@
           if (f.base) el('rect', { class: 'stilt', x: r.x + 0.35, y: r.y + 0.35, width: r.w - 0.7, height: r.h - 0.7 }, g); // panggung
         }
       }
-      drawLabel(g, r, n);
+      var lg = el('g', { class: 'room lab' + (g.classList.contains('dark') ? ' dark' : '') + (g.classList.contains('arsi') ? ' arsi' : '') }, G.labels); drawLabel(lg, r, n);
+      var tt = el('title', {}, g); tt.textContent = r.name + ' — ' + (n.reachable ? 'depth ' + n.depth : 'tak terjangkau') + ' · ' + (r.w * r.h).toFixed(1) + ' m²';
       if (r.hadap && ui.style !== 'denah') { // penanda hadap
         var m = { U: [0, -1], S: [0, 1], T: [1, 0], B: [-1, 0] }[r.hadap];
         if (m) { var cx = r.x + r.w / 2 + m[0] * (r.w / 2 - 0.35), cy = r.y + r.h / 2 + m[1] * (r.h / 2 - 0.35), z = 0.28;

@@ -89,12 +89,62 @@
     return { name: 'Tanean keluarga inti (awal pertumbuhan)', north: 0, rooms: rooms, links: links };
   }
 
+
+  // Kasus nyata: sketsa denah survei Tutuko & Harsono (2002), Sampang. Skala perkiraan dari sketsa (±20 px = 1 m);
+  // akses antarruang di area belakang adalah asumsi awal yang perlu dicek di lapangan.
+  function ragung() {
+    var rooms = [
+      R('t', 'Tanean', 'tanean', 10.75, 20.75, 28.25, 5),
+      R('g', 'Gerbang (selatan)', 'pintu', 25.5, 26.5, 4, 4),
+      R('km2', 'KM/WC tamu', 'kmluar', 16.75, 25.75, 3.4, 2.75),
+      R('lg', 'Langgar (sudah dijual)', 'langgar', 3.5, 14.55, 4.65, 3.85, { hadap: 'T' }),
+      R('lb', 'Lumbung (sudah dijual)', 'lumbung', 2.15, 21.9, 5.2, 3.85),
+      R('k1', 'Kamar-1 – rumah induk', 'rumah', 20.15, 13, 8.6, 5.5, { hadap: 'S', urutan: 1 }),
+      R('k2', 'Kamar-2 – rumah induk', 'rumah', 28.75, 13, 8.5, 5.5, { hadap: 'S', urutan: 1 }),
+      R('sr', 'Serambi & ruang tamu', 'amper', 20.15, 18.5, 17.1, 2.25, { hadap: 'S' }),
+      R('k3', 'Kamar-3 – rumah menantu', 'rumah', 11.2, 13, 8.5, 5.4, { hadap: 'S', urutan: 2 }),
+      R('t3', 'Teras rumah menantu', 'amper', 14.6, 18.4, 5.1, 2.35, { hadap: 'S' }),
+      R('hb', 'Halaman belakang', 'tanean', 20.15, 7.9, 18.3, 5.1),
+      R('di', 'Dapur induk', 'dapur', 23.15, 4, 15.4, 3.9),
+      R('km', 'KM', 'kmluar', 20.15, 4, 3, 3.9),
+      R('kd', 'Kandang kecil', 'kandang', 20.55, 9.5, 2.2, 2.35),
+      R('bb', 'Bale-bale', 'bale', 23.55, 8.7, 3.45, 3.15),
+      R('dm', 'Dapur rumah menantu', 'dapur', 12, 4, 3.9, 3.9),
+      R('kg', 'Kandang', 'kandang', 15.9, 4, 3.8, 3.9)
+    ];
+    var links = [['out', 'g'], ['g', 't'], ['t', 'km2'], ['t', 'lg'], ['t', 'lb'], ['t', 'sr'], ['sr', 'k1'], ['sr', 'k2'], ['t', 't3'], ['t3', 'k3'],
+      ['k1', 'hb'], ['hb', 'di'], ['hb', 'km'], ['hb', 'kd'], ['hb', 'bb'], ['k3', 'dm'], ['dm', 'kg']];
+    return { name: 'Kasus Sampang: Ragung, Torjun (survei 2002)', address: 'Desa Ragung, Kec. Torjun, Kab. Sampang', north: 0, rooms: rooms, links: links, prinsip: { kobhung: 'hilang' } };
+  }
+  function gumedeng() {
+    var rooms = [
+      R('t', 'Tanean', 'tanean', 16.4, 11.5, 17.85, 7.35),
+      R('g', 'Akses masuk (selatan)', 'pintu', 5.5, 24, 4.5, 4),
+      R('kt', 'Akses ke tetangga (timur)', 'pintu', 35, 13.2, 3, 3.5),
+      R('lg', 'Langgar', 'langgar', 3.85, 11.5, 4.4, 6.1, { hadap: 'T' }),
+      R('bb', 'Bale-bale', 'bale', 8.25, 11.5, 2.05, 6.1),
+      R('sr', 'Serambi', 'amper', 19.65, 8.25, 14.6, 2.4, { hadap: 'S' }),
+      R('k1', 'Kamar-1 – rumah induk', 'rumah', 19.65, 4.1, 7.25, 4.15, { hadap: 'S', urutan: 1 }),
+      R('k2', 'Kamar-2 – rumah induk', 'rumah', 26.9, 4.1, 7.35, 4.15, { hadap: 'S', urutan: 1 }),
+      R('ds', 'Dapur (sayap)', 'dapur', 16.4, 4.1, 2.85, 6.55),
+      R('dp', 'Dapur', 'dapur', 16.4, 1.65, 11, 2.45),
+      R('ts', 'Tempat simpan', 'lumbung', 27.4, 1.65, 6.85, 2.45),
+      R('km', 'KM/WC', 'kmluar', 9.9, 4.1, 2.4, 2.45),
+      R('ks', 'Kandang sapi', 'kandang', 20.5, 20.1, 8.1, 4.9, { hadap: 'U' })
+    ];
+    var links = [['out', 'g'], ['g', 't'], ['out', 'kt'], ['kt', 't'], ['t', 'sr'], ['sr', 'k1'], ['sr', 'k2'], ['t', 'bb'], ['bb', 'lg'], ['t', 'ks'],
+      ['t', 'ds'], ['ds', 'dp'], ['dp', 'ts'], ['ds', 'km']];
+    return { name: 'Kasus Sampang: Gumedeng, Jrengik (survei 2002)', address: 'Kp. Gumedeng, Desa Bancelok, Kec. Jrengik, Kab. Sampang', north: 0, rooms: rooms, links: links, prinsip: { kobhung: 'bertahan' } };
+  }
+
   function kosong() { return { name: 'Proyek kosong', north: 0, rooms: [], links: [] }; }
 
   var TEMPLATES = {
     klasik: { label: 'Tanean Lanjhang klasik (4 rumah, satu deret)', desc: 'Kobhung di ujung barat, deret rumah di utara menghadap selatan berurutan tua→muda dari barat ke timur, dapur & kandang di selatan, lorong masuk di timur.', make: klasik },
     berhadapan: { label: 'Tanean berhadapan (lahan sempit)', desc: 'Variasi ketika lahan terbatas: deret rumah utara dan selatan saling berhadapan; kobhung tetap di barat.', make: berhadapan },
     inti: { label: 'Tanean keluarga inti (awal)', desc: 'Tahap awal: satu rumah tongghuh, kobhung, dapur, dan kandang. Tambahkan rumah anak di timur untuk melihat tanean "memanjang".', make: inti },
+    ragung: { label: 'Kasus Sampang: Ragung, Torjun (2002)', desc: 'Dari sketsa denah survei Tutuko & Harsono (2002). Langgar dan lumbung sudah dijual (ditandai "sudah dijual"); gerbang di selatan. Skala perkiraan; akses ke area belakang adalah asumsi awal yang perlu dicek.', make: ragung },
+    gumedeng: { label: 'Kasus Sampang: Gumedeng, Jrengik (2002)', desc: 'Dari sketsa denah survei Tutuko & Harsono (2002). Langgar berpanggung dengan bale-bale, kandang sapi di depan rumah induk, akses masuk di selatan dan ke tetangga di timur. Skala perkiraan; akses ke dapur dan KM/WC adalah asumsi awal.', make: gumedeng },
     kosong: { label: 'Proyek kosong', desc: 'Mulai dari nol, misalnya untuk menjiplak denah hasil survei.', make: kosong }
   };
 

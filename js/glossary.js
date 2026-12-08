@@ -37,6 +37,7 @@
     { k: 'kompleks', t: 'Kompleks hunian kerabat', a: ['kompleks hunian kerabat'], d: 'Sekelompok rumah keluarga yang masih sekerabat dalam satu pekarangan; unit pengamatan Tanean Lanjhang. Kompleks dikelola orang tua lalu anak tertua; anak laki-laki yang menikah pindah ke tempat istrinya.', r: ['setiani'] },
     { k: 'kondisi', t: 'Kondisi organisasi ruang', a: ['kondisi organisasi ruang'], d: 'Isian catatan peneliti untuk kompleks: utuh (prinsip ruang masih lengkap), adaptif (prinsip bertahan dengan penyesuaian), atau terurai (prinsip tidak lagi terbaca). Bukan hasil hitungan aplikasi.', r: [] },
     { k: 'prinsip', t: 'Prinsip organisasi ruang', a: ['prinsip organisasi ruang', 'prinsip ruang'], d: 'Lima prinsip yang dicatat di lapangan: tanean, kobhung, teras sebagai ruang peralihan, pengelompokan rumah berdasarkan kekerabatan, dan hierarki senioritas. Masing-masing dinilai bertahan, berubah, atau hilang.', r: ['tulis', 'sattar', 'setiani'] },
+    { k: 'kmluar', t: 'Kamar mandi luar', a: ['kamar mandi luar', 'KM/WC'], d: 'Tempat mandi dan buang air yang berdiri sendiri, biasanya di belakang rumah induk; salah satu dari sembilan elemen kompleks. Di Sampang tercatat berdinding anyaman bambu semipermanen.', r: ['setiani', 'tutuko02'] },
     { k: 'uksori', t: 'Uksorilokal–matrilokal', a: ['uksorilokal', 'matrilokal', 'uxori-matrilocal'], d: 'Pola menetap setelah menikah: anak perempuan yang menikah tetap tinggal di pekarangan orang tuanya, sedangkan anak laki-laki pindah ke pekarangan istri atau mertuanya. Karena itu orang tua membangun rumah bagi setiap anak perempuan.', r: ['tutuko02', 'setiani'] },
     { k: 'bale', t: 'Bale-bale', a: ['bale-bale', 'balai-balai'], d: 'Panggung duduk terbuka untuk berkumpul dan menerima tamu, berada di depan rumah induk atau di depan langgar; langgar kadang berfungsi ganda sebagai bale-bale.', r: ['tutuko02'] },
     { k: 'parseko', t: 'Parseko', a: ['parseko'], d: 'Istilah Madura untuk sesuatu yang sangat riskan secara etika, misalnya menerima tamu laki-laki bukan kerabat di ruang tamu rumah; tamu laki-laki diterima di langgar.', r: ['tutuko02'] },
@@ -60,7 +61,7 @@
     { k: 'variasi', t: 'Variasi dan perubahan pola', a: ['variasi'], d: 'Pola umum tidak selalu ditemukan utuh: perubahan pada kampung batik Tanjung Bumi dan adaptasi konfigurasi ruang pada permukiman migran Madura di Malang.', r: ['safeyah', 'asikin', 'setiani'] }
   ];
   var BY = {}; TERMS.forEach(function (t) { BY[t.k] = t; });
-  var CASE = { TD: 1, MD: 1, RA: 1, RRA: 1, CV: 1, Dk: 1, 'Dₖ': 1 };   // singkatan: cocokkan huruf besar persis
+  var CASE = { 'KM/WC': 1, TD: 1, MD: 1, RA: 1, RRA: 1, CV: 1, Dk: 1, 'Dₖ': 1 };   // singkatan: cocokkan huruf besar persis
   var list = [];
   TERMS.forEach(function (t) { t.a.forEach(function (a) { list.push({ a: a, k: t.k }); }); });
   list.sort(function (x, y) { return y.a.length - x.a.length; });
@@ -100,6 +101,32 @@
     nodes.forEach(wrapNode);
   }
 
+
+  /* foto contoh: strip kecil di balon + lightbox */
+  function photosFor(k) { return (window.TL_PHOTOS || []).filter(function (p) { return p.terms.indexOf(k) >= 0; }); }
+  function photoStrip(k) {
+    var ph = photosFor(k).slice(0, 3); if (!ph.length) return '';
+    return '<div class="tp-ph">' + ph.map(function (p) { return '<img src="' + p.f + '" alt="' + p.cap.replace(/"/g, '&quot;') + '" data-photo="' + p.id + '" loading="lazy">'; }).join('') + '</div><small class="tp-cr">Foto contoh: ' + (photosFor(k).length) + ' foto · klik untuk memperbesar</small>';
+  }
+  var lb = null;
+  function lightbox(id) {
+    var all = window.TL_PHOTOS || [], i = all.findIndex(function (p) { return p.id === id; }); if (i < 0) return;
+    if (!lb) { lb = document.createElement('div'); lb.className = 'lightbox'; document.body.appendChild(lb);
+      lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-x')) { lb.hidden = true; } });
+    }
+    function show(j) {
+      i = (j + all.length) % all.length; var p = all[i];
+      lb.innerHTML = '<figure><img src="' + p.f + '" alt=""><figcaption><b>' + p.cap + '</b><br>' + p.lok + ' · ' + (window.TL_PHOTO_CREDIT || '') + '</figcaption></figure><button class="lb-x" aria-label="Tutup">×</button><button class="lb-p" aria-label="Sebelumnya">‹</button><button class="lb-n" aria-label="Berikutnya">›</button>';
+      lb.querySelector('.lb-p').onclick = function (e) { e.stopPropagation(); show(i - 1); };
+      lb.querySelector('.lb-n').onclick = function (e) { e.stopPropagation(); show(i + 1); };
+    }
+    show(i); lb.hidden = false;
+  }
+  document.addEventListener('keydown', function (e) { if (lb && !lb.hidden) { if (e.key === 'Escape') lb.hidden = true; if (e.key === 'ArrowRight') lb.querySelector('.lb-n').click(); if (e.key === 'ArrowLeft') lb.querySelector('.lb-p').click(); } });
+  function renderGallery() {
+    var g = document.getElementById('gallery'); if (!g || g.childElementCount) return;
+    g.innerHTML = (window.TL_PHOTOS || []).map(function (p) { return '<figure class="gph"><img src="' + p.f + '" alt="' + p.cap.replace(/"/g, '&quot;') + '" data-photo="' + p.id + '" loading="lazy"><figcaption class="noterm">' + p.cap + ' <em>(' + p.lok + ')</em></figcaption></figure>'; }).join('');
+  }
   /* balon */
   var pop = null, cur = null;
   function close() { if (pop) { pop.remove(); pop = null; } if (cur) { cur.classList.remove('on'); cur = null; } }
@@ -111,17 +138,20 @@
     var refs = t.r.map(function (k) { var r = REFS[k], txt = r.c.replace(/&/g, '&amp;').replace(/</g, '&lt;'); return '<li>' + (r.u ? '<a href="' + r.u + '" target="_blank" rel="noopener">' + txt + '</a>' : txt) + '</li>'; }).join('');
     pop.innerHTML = '<button class="tp-x" aria-label="Tutup">×</button><b>' + t.t + '</b>' +
       (t.a.length > 1 ? '<small class="tp-aka">juga: ' + t.a.filter(function (a) { return a.toLowerCase() !== t.t.toLowerCase(); }).slice(0, 4).join(', ') + '</small>' : '') +
-      '<p>' + t.d + '</p>' + (refs ? '<div class="tp-h">Rujukan</div><ol>' + refs + '</ol>' : '<p class="tp-n">Istilah aplikasi (catatan peneliti), tanpa rujukan khusus.</p>');
+      '<p>' + t.d + '</p>' + photoStrip(t.k) + (refs ? '<div class="tp-h">Rujukan</div><ol>' + refs + '</ol>' : '<p class="tp-n">Istilah aplikasi (catatan peneliti), tanpa rujukan khusus.</p>');
     document.body.appendChild(pop);
     var r = el.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
     var left = Math.max(8, Math.min(vw - pw - 8, r.left + r.width / 2 - pw / 2)), top = r.bottom + 10, below = true;
-    if (top + ph > vh - 8 && r.top - ph - 10 > 8) { top = r.top - ph - 10; below = false; }
+    if (top + ph > vh - 8) { if (r.top - ph - 10 > 8) { top = r.top - ph - 10; below = false; } else { top = Math.max(8, vh - ph - 8); pop.classList.add('side'); } }
     pop.style.left = (left + window.scrollX) + 'px'; pop.style.top = (top + window.scrollY) + 'px';
     pop.classList.add(below ? 'below' : 'above');
     pop.style.setProperty('--ax', Math.max(14, Math.min(pw - 14, r.left + r.width / 2 - left)) + 'px');
     pop.querySelector('.tp-x').onclick = close;
   }
   document.addEventListener('click', function (e) {
+    var ph = e.target.closest && e.target.closest('[data-photo]');
+    if (ph) { e.preventDefault(); e.stopPropagation(); lightbox(ph.getAttribute('data-photo')); return; }
+    if (lb && !lb.hidden && lb.contains(e.target)) return;
     var t = e.target.closest && e.target.closest('.term');
     if (t) { e.preventDefault(); e.stopPropagation(); open(t); return; }
     if (pop && !pop.contains(e.target)) close();
@@ -136,7 +166,7 @@
   var pending = false;
   var mo = new MutationObserver(function () { if (pending) return; pending = true; requestAnimationFrame(function () { pending = false; mo.disconnect(); scanAll(); observe(); }); });
   function observe() { AREAS.forEach(function (sel) { Array.prototype.forEach.call(document.querySelectorAll(sel), function (n) { mo.observe(n, { childList: true, subtree: true }); }); }); var tb = document.getElementById('tbl'); if (tb) mo.observe(tb, { childList: true }); }
-  function init() { scanAll(); observe(); }
+  function init() { renderGallery(); scanAll(); observe(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  window.TaneanGlossary = { TERMS: TERMS, REFS: REFS, scan: scanAll };
+  window.TaneanGlossary = { TERMS: TERMS, REFS: REFS, scan: scanAll, lightbox: lightbox };
 })();
