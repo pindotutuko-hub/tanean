@@ -492,6 +492,7 @@
     window.addEventListener('resize', function () { if (ui.view) applyView(); if (v3 && ui.tab === 'three') v3.draw(); });
     initSvg(); drawQuiz(); drawCite();
     var saved = null; try { saved = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { saved = null; }
+    if (saved && /^Tanean lanjeng (klasik|berhadapan)/.test(saved.name || '')) saved.name = saved.name.replace('Tanean lanjeng', 'Tanean lanjhang'); // migrasi nama v1.0
     loadState(saved && saved.rooms && saved.rooms.length ? saved : TPL.klasik.make());
     if (!saved || !saved.rooms || !saved.rooms.length) { S.name = TPL.klasik.label; syncProject(); }
     requestAnimationFrame(function () { fit(); });
