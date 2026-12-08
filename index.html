@@ -7,9 +7,9 @@
 <meta name="description" content="Aplikasi belajar analisis pola tatanan massa dan kedalaman ruang (space syntax) permukiman tradisional Madura Tanean Lanjhang: denah 2D, justified graph, model 3D, tampak, dan uji pola.">
 <meta name="author" content="Pindo Tutuko">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="style.css?v=6">
-<script src="/wp-content/themes/pindotutuko/assets/pt-bridge.js?v=6" defer></script>
-<script src="/wp-content/themes/pindotutuko/assets/pt-cite.js?v=6" defer></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script src="/wp-content/themes/pindotutuko/assets/pt-bridge.js?v=7" defer></script>
+<script src="/wp-content/themes/pindotutuko/assets/pt-cite.js?v=7" defer></script>
 </head>
 <body>
 <header class="top">
@@ -28,7 +28,11 @@
     <details class="menu"><summary>Berkas ▾</summary><div>
       <label>Impor denah sebagai latar (JPG, PNG, SVG)<input type="file" id="fileImport" accept=".jpg,.jpeg,.png,.webp,.svg"></label>
       <label>Buka proyek (.json)<input type="file" id="fileProject" accept=".json"></label>
-      <button id="saveJSON">Simpan proyek (.json)</button>
+      <button id="saveJSON">Simpan proyek (.json) · Ctrl+S</button>
+      <hr>
+      <button id="expDOCX">Ekspor laporan Word (.docx)</button>
+      <button id="expXLSX">Ekspor laporan Excel (.xlsx)</button>
+      <button id="expPDF">Ekspor laporan PDF (.pdf)</button>
       <hr>
       <button id="saveCSV">Unduh tabel analisis (.csv)</button>
       <button id="savePNG">Unduh gambar tampilan (.png)</button>
@@ -142,6 +146,7 @@
 
     <div class="pane learn" data-pane="learn"><article id="learn">
       <h2>Tanean Lanjhang: pola tatanan massa dan kedalaman ruang</h2>
+      <p class="note small">💬 Klik istilah bergaris titik (misalnya Tanean Lanjhang, kobhung, integrasi) untuk melihat penjelasan singkat dan rujukannya.</p>
       <p class="lead">Aplikasi ini membantu mahasiswa dan peneliti membaca permukiman tradisional Madura <em>Tanean Lanjhang</em> (juga ditulis <em>tanean lanjeng</em>, <em>taneyan lanjhang</em>, <em>tanian lanjang</em>) dengan dua lensa: <b>pola tatanan massa</b> menurut kajian arsitektur dan budaya Madura, dan <b>konfigurasi ruang</b> menurut teori sintaksis ruang (<em>space syntax</em>).</p>
 
       <p class="note small">📘 Buku panduan akademik: <a href="panduan-tanean-lanjeng.pdf" target="_blank">Bahasa Indonesia (PDF)</a> · <a href="panduan-tanean-lanjeng-en.pdf" target="_blank">English (PDF)</a> — berisi rumus, contoh hitung tangan, indikator uji pola, latihan, dan daftar pustaka.</p>
@@ -258,6 +263,7 @@
 
     <div class="pane learn" data-pane="ver"><article>
       <h2>Riwayat versi</h2>
+      <div class="ver"><b>v1.4 · 8 Desember 2026</b>Ekspor laporan ke Word (.docx), Excel (.xlsx, lima lembar: ringkasan, analisis ruang, uji pola, akses, geometri), dan PDF, lengkap dengan denah, justified graph, tabel ukuran sintaksis ruang, uji pola, dan catatan lapangan. Simpan proyek dengan Ctrl+S. Setiap istilah di tab Belajar, Uji pola, tafsiran otomatis, langkah kerja, legenda, dan kepala tabel dapat diklik: balon menampilkan penjelasan dan rujukan yang dapat diklik (DOI/laman jurnal).</div>
       <div class="ver"><b>v1.3 · 8 Desember 2026</b>Denah tampil seperti gambar denah rumah (gaya "denah", bawaan): dinding tebal, bukaan pintu dengan daun dan busur ayun pada setiap akses, teras sebagai lantai terbuka bertiang, kobhung dan gudang dengan garis panggung, tanean dan akses masuk berpola paving/rumput. Warna kedalaman/fungsi/integrasi menjadi arsiran tipis. Gaya lama tetap tersedia sebagai "diagram".</div>
       <div class="ver"><b>v1.2 · 8 Desember 2026</b>Palet warna diganti agar lebih kontras: skala kedalaman berurutan terang → gelap (krem, kuning, hijau muda, toska, biru, nila, ungu tua), warna fungsi yang lebih tegas (kobhung hijau tua, rumah terakota, dapur abu-abu batu, kandang cokelat, penampung air biru), dan warna tulisan otomatis putih pada latar gelap.</div>
       <div class="ver"><b>v1.1.1 · 8 Desember 2026</b>Label denah diperbaiki: ukuran teks menyesuaikan kotak ruang, nama panjang dipecah dua baris (misalnya "Rumah 1" / "tongghuh (orang tua)"), kotak sempit ditulis tegak atau diringkas, nama lengkap muncul saat kursor diarahkan; ukuran huruf minimum mengikuti zoom layar; kotak penampung air dan akses masuk pada templat diperbesar; garis akses digambar dari tepi ke tepi sehingga tidak menimpa tulisan.</div>
@@ -276,10 +282,12 @@
 <a class="pt-home-link" id="ptGuideLocal" href="panduan-tanean-lanjeng.pdf" hidden>📘 Panduan</a>
 <div class="toast" id="toast" hidden></div>
 
-<script src="js/templates.js?v=6"></script>
-<script src="js/analysis.js?v=6"></script>
-<script src="js/view3d.js?v=6"></script>
-<script src="js/app.js?v=6"></script>
+<script src="js/templates.js?v=7"></script>
+<script src="js/analysis.js?v=7"></script>
+<script src="js/view3d.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
+<script src="js/export.js?v=1"></script>
+<script src="js/glossary.js?v=1"></script>
 <script src="/wp-content/themes/pindotutuko/assets/pt-back.js?v=8" defer></script>
 </body>
 </html>

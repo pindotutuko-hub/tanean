@@ -126,3 +126,20 @@ figure{margin:12px 0}figcaption{font-size:13px;color:var(--mut);margin-top:6px}
 #plan .leaf{stroke:#111827;stroke-width:.05;pointer-events:none}
 #plan .swing{fill:none;stroke:#111827;stroke-width:.03;stroke-dasharray:.12 .08;pointer-events:none}
 #plan .path{stroke:#8a7647;stroke-width:.06;stroke-dasharray:.2 .15;pointer-events:none}
+
+/* istilah & balon penjelasan */
+.term{border-bottom:1.5px dotted #9b4b33;cursor:help;border-radius:2px}
+.term:hover,.term.on,.term:focus-visible{background:#9b4b331f;outline:none}
+.term-pop{position:absolute;z-index:80;max-width:360px;background:#fff;color:#172033;border:1px solid #d6dce6;border-radius:12px;box-shadow:0 14px 40px #17203340;padding:12px 14px 10px;font-size:13.5px;line-height:1.5}
+.term-pop::before{content:"";position:absolute;left:var(--ax,20px);width:12px;height:12px;background:#fff;border:1px solid #d6dce6;transform:translateX(-50%) rotate(45deg)}
+.term-pop.below::before{top:-7px;border-right:0;border-bottom:0}
+.term-pop.above::before{bottom:-7px;border-left:0;border-top:0}
+.term-pop b{font-size:15px;display:block;padding-right:22px}
+.term-pop .tp-aka{display:block;color:#5d6779;font-size:12px;margin-top:1px}
+.term-pop p{margin:6px 0}
+.term-pop .tp-h{font-size:11px;letter-spacing:.08em;font-weight:700;color:#9b4b33;margin-top:8px;text-transform:uppercase}
+.term-pop ol{margin:4px 0 2px;padding-left:18px;font-size:12.5px}.term-pop li{margin:3px 0}
+.term-pop a{color:#2b6cb0;text-decoration:underline;text-underline-offset:2px}
+.term-pop .tp-n{color:#5d6779;font-size:12.5px}
+.term-pop .tp-x{position:absolute;top:6px;right:6px;border:0;background:none;font-size:18px;line-height:1;padding:2px 6px;color:#5d6779}
+@media print{.term{border:0}.term-pop{display:none}}

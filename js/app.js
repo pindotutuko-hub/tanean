@@ -7,7 +7,7 @@
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var NS = 'http://www.w3.org/2000/svg';
-  var VERSION = '1.3';
+  var VERSION = '1.4';
   var STORE = 'tanean-lanjeng-v1';
 
   var S = { name: '', address: '', north: 0, kondisi: '', prinsip: {}, rooms: [], links: [], underlay: null };
@@ -510,6 +510,7 @@
   /* ---------- ekspor gambar ---------- */
   function svgToPng(svgEl, name, w, h) {
     var clone = svgEl.cloneNode(true);
+    inlineStyles(svgEl, clone);
     clone.setAttribute('xmlns', NS); clone.setAttribute('width', w); clone.setAttribute('height', h);
     var css = Array.prototype.map.call(document.styleSheets, function (ss) { try { return Array.prototype.map.call(ss.cssRules, function (r) { return r.cssText; }).join('\n'); } catch (e) { return ''; } }).join('\n');
     var st = document.createElementNS(NS, 'style'); st.textContent = css; clone.insertBefore(st, clone.firstChild);
@@ -522,6 +523,59 @@
       c.toBlob(function (b) { download(name, b); });
     };
     img.src = data;
+  }
+  var STYLE_PROPS = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linejoin', 'stroke-linecap', 'opacity', 'font-family', 'font-weight', 'font-style', 'text-anchor', 'paint-order', 'display', 'visibility'];
+  function inlineStyles(src, dst) { // salin gaya terhitung ke atribut agar ekspor tidak bergantung pada CSS
+    var a = [src].concat(Array.prototype.slice.call(src.querySelectorAll('*'))), b = [dst].concat(Array.prototype.slice.call(dst.querySelectorAll('*')));
+    for (var i = 0; i < a.length && i < b.length; i++) {
+      if (/^(defs|pattern|title|style)$/i.test(a[i].nodeName)) continue;
+      var cs = window.getComputedStyle(a[i]); if (!cs) continue;
+      var out = STYLE_PROPS.map(function (p) { var v = cs.getPropertyValue(p); return v ? p + ':' + v : ''; }).filter(Boolean).join(';');
+      if (out) b[i].setAttribute('style', out + ';' + (b[i].getAttribute('style') || ''));
+    }
+  }
+  /* render SVG ke PNG (dataURL) — dipakai ekspor laporan */
+  function svgPng(svgEl, w, h, viewBox, scale) {
+    return new Promise(function (resolve) {
+      var clone = svgEl.cloneNode(true);
+      inlineStyles(svgEl, clone);
+      clone.setAttribute('xmlns', NS); clone.setAttribute('width', w); clone.setAttribute('height', h);
+      if (viewBox) clone.setAttribute('viewBox', viewBox);
+      var gN = clone.querySelector('.north'); if (gN && viewBox) gN.parentNode.removeChild(gN);
+      var css = Array.prototype.map.call(document.styleSheets, function (ss) { try { return Array.prototype.map.call(ss.cssRules, function (r) { return r.cssText; }).join('\n'); } catch (e) { return ''; } }).join('\n');
+      var st = document.createElementNS(NS, 'style'); st.textContent = css; clone.insertBefore(st, clone.firstChild);
+      var bg = document.createElementNS(NS, 'rect'); bg.setAttribute('x', '-1e5'); bg.setAttribute('y', '-1e5'); bg.setAttribute('width', '2e5'); bg.setAttribute('height', '2e5'); bg.setAttribute('fill', '#fff'); clone.insertBefore(bg, st.nextSibling);
+      var img = new Image(), k = scale || 2;
+      img.onload = function () { var c = document.createElement('canvas'); c.width = w * k; c.height = h * k; var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); resolve({ url: c.toDataURL('image/png'), w: c.width, h: c.height }); };
+      img.onerror = function () { resolve(null); };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+    });
+  }
+  function planImage() { // denah dipaskan ke batas ruang, untuk laporan
+    var b = bbox(), pad = 4, W = b.x1 - b.x0 + pad * 2, H = b.y1 - b.y0 + pad * 2, pw = 1400, ph = Math.round(pw * H / W);
+    var prev = ui.view; ui.view = { x: b.x0 - pad, y: b.y0 - pad, s: W / pw }; drawPlan();
+    var p = svgPng(svg, pw, ph, (b.x0 - pad) + ' ' + (b.y0 - pad) + ' ' + W + ' ' + H, 1.5);
+    ui.view = prev; applyView(); drawPlan();
+    return p;
+  }
+  function graphImage() {
+    var g = $('#jgraph'); if (!g.firstChild) drawGraph();
+    var vb = g.viewBox.baseVal; return svgPng(g, vb.width, vb.height, null, 1.5);
+  }
+  function reportData() {
+    var rows = rowsData().map(function (o) { var n = o.n; return { ruang: o.name, fungsi: o.fn, luas: o.area == null ? '' : +o.area.toFixed(2), hadap: o.hadap, urutan: o.urutan, koneksi: n.conn, depth: n.reachable ? n.depth : '', td: n.td == null ? '' : n.td, md: n.md == null ? '' : +n.md.toFixed(4), ra: n.ra == null ? '' : +n.ra.toFixed(4), rra: n.rra == null ? '' : +n.rra.toFixed(4), integrasi: n.integ == null ? '' : +n.integ.toFixed(4), cv: +n.cv.toFixed(4) }; });
+    return {
+      app: 'Tanean Lanjhang Depth Calculation', version: VERSION, author: 'Dibuat oleh Pindo Tutuko',
+      name: S.name || 'Tanean', address: S.address || '', north: S.north || 0,
+      kondisi: lab(KONDISI, S.kondisi), prinsip: PRINSIP.map(function (p) { return [p[1], lab(STATUS, (S.prinsip || {})[p[0]]) || '—']; }),
+      stats: { ruang: S.rooms.length, k: AN.kReach, D: AN.D, garis: AN.edges, cincin: AN.rings, maxDepth: AN.maxDepth, meanDepth: AN.meanDepth, meanInteg: AN.meanInteg },
+      summary: $('#summary').innerText.split(/\n+/).filter(Boolean),
+      rows: rows, score: PT.score,
+      tests: PT.tests.map(function (t) { return { status: { pass: 'Sesuai', fail: 'Tidak sesuai', warn: 'Sebagian/variasi', info: 'Data belum lengkap' }[t.status], judul: t.title, rincian: t.detail, sumber: t.src }; }),
+      links: S.links.map(function (l) { return [nameOf(l[0]), nameOf(l[1])]; }),
+      geom: S.rooms.map(function (r) { return { ruang: r.name, fungsi: (FN[r.fn] || FN.lainnya).label, x: r.x, y: r.y, lebar: r.w, panjang: r.h, hadap: A.hadapName(r.hadap), urutan: r.urutan }; }),
+      date: new Date()
+    };
   }
   function savePng() {
     if (ui.tab === 'three' && v3) { v3.draw(); $('#cv3d').toBlob(function (b) { download(fileBase() + '-3d.png', b); }); return; }
@@ -586,6 +640,8 @@
     $('#optLabel').onchange = function (e) { v3.opt.labels = e.target.checked; v3.draw(); };
     $('#optWall').oninput = function (e) { v3.opt.wallH = +e.target.value; v3.draw(); };
     $('#optColor').onchange = function (e) { v3.opt.colorOf = e.target.checked ? function (r) { var n = AN.nodes[r.id]; return n && n.reachable ? depthColor(n.depth) : '#cfd4dc'; } : null; v3.draw(); };
+    $$('.menu > div button, .menu > div input').forEach(function (b) { b.addEventListener(b.tagName === 'INPUT' ? 'change' : 'click', function () { var d = b.closest('details'); if (d) d.open = false; }); });
+    document.addEventListener('click', function (e) { var d = document.querySelector('.menu[open]'); if (d && !d.contains(e.target)) d.open = false; });
     $('#saveJSON').onclick = function () { download(fileBase() + '.json', JSON.stringify({ app: 'Tanean Lanjhang Depth Calculation', version: VERSION, author: 'Dibuat oleh Pindo Tutuko', name: S.name, address: S.address, north: S.north, kondisi: S.kondisi, prinsip: S.prinsip, rooms: S.rooms, links: S.links }, null, 2), 'application/json'); };
     $('#saveCSV').onclick = function () { download(fileBase() + '-analisis.csv', csv(), 'text/csv'); };
     $('#savePNG').onclick = savePng;
@@ -612,6 +668,7 @@
       if (/INPUT|SELECT|TEXTAREA/.test((e.target || {}).tagName || '')) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); return; }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); $('#saveJSON').click(); return; }
       if ((e.key === 'Delete' || e.key === 'Backspace') && ui.sel) { e.preventDefault(); delRoom(ui.sel); return; }
       if (e.key === 'Escape') { ui.from = null; ui.sel = null; refresh(); }
       var k = { v: 'select', r: 'draw', c: 'link' }[e.key.toLowerCase()]; if (k && !e.ctrlKey && !e.metaKey) setTool(k);
@@ -638,5 +695,5 @@
   }
 
   init();
-  window.TaneanApp = { state: S, analyse: function () { return AN; }, tests: function () { return PT; } };
+  window.TaneanApp = { state: S, analyse: function () { return AN; }, tests: function () { return PT; }, reportData: reportData, planImage: planImage, graphImage: graphImage, download: download, fileBase: fileBase, toast: toast };
 })();

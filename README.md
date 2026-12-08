@@ -11,7 +11,9 @@ Dibuat oleh Pindo Tutuko.
 - Model 3D & tampak (selatan/utara/timur/barat/atas), tanpa pustaka luar
 - Tiga templat: klasik, berhadapan (lahan sempit), keluarga inti
 - Tab Belajar (konsep, rumus, glosarium, kuis, cara mengutip, daftar pustaka) dan Riwayat versi
-- Ekspor JSON, CSV, PNG; buku panduan akademik PDF (Indonesia & Inggris)
+- Simpan proyek JSON (Ctrl+S); ekspor laporan Word (.docx), Excel (.xlsx), PDF, serta CSV dan PNG
+- Balon penjelasan istilah dengan rujukan yang dapat diklik (js/glossary.js)
+- Buku panduan akademik PDF (Indonesia & Inggris)
 
 ## Struktur
 ```
@@ -20,6 +22,8 @@ js/templates.js   fungsi ruang & templat
 js/analysis.js    graf akses, ukuran space syntax, uji pola (dapat dipakai di Node)
 js/view3d.js      penampil 3D/tampak (canvas)
 js/app.js         antarmuka
+js/export.js      ekspor DOCX/XLSX/PDF (pustaka di vendor/, dimuat saat dibutuhkan)
+js/glossary.js    istilah, balon penjelasan, rujukan
 panduan-tanean-lanjeng.pdf / -en.pdf   buku panduan akademik
 tools/build_guide.py                   pembangkit PDF panduan (ReportLab)
 ```

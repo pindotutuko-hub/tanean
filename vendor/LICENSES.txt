@@ -1,0 +1,5 @@
+Pustaka pihak ketiga (dimuat hanya saat ekspor):
+- SheetJS xlsx 0.18.5 — Apache License 2.0
+- jsPDF 2.5.1 — MIT License
+- jsPDF-AutoTable 3.8.2 — MIT License
+- JSZip 3.10.1 — MIT License (dual MIT/GPLv3)
