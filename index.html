@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tanean Lanjeng Depth Calculation — Analisis Tatanan Massa &amp; Kedalaman Ruang</title>
+<meta name="description" content="Aplikasi belajar analisis pola tatanan massa dan kedalaman ruang (space syntax) permukiman tradisional Madura tanean lanjeng: denah 2D, justified graph, model 3D, tampak, dan uji pola.">
+<meta name="author" content="Pindo Tutuko">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css?v=1">
+<script src="/wp-content/themes/pindotutuko/assets/pt-bridge.js?v=4" defer></script>
+<script src="/wp-content/themes/pindotutuko/assets/pt-cite.js?v=2" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">⌑</span><div><b>Tanean Lanjeng Depth Calculation</b><small>Tatanan massa · kedalaman ruang · justified graph · 2D · 3D · tampak</small></div></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="plan" class="on">Denah 2D</button>
+    <button role="tab" data-tab="three">3D &amp; Tampak</button>
+    <button role="tab" data-tab="graph">Justified graph</button>
+    <button role="tab" data-tab="table">Tabel analisis</button>
+    <button role="tab" data-tab="tests">Uji pola</button>
+    <button role="tab" data-tab="learn">Belajar</button>
+    <button role="tab" data-tab="ver">Riwayat versi</button>
+  </nav>
+  <div class="top-actions">
+    <button id="undoBtn" title="Batalkan (Ctrl+Z)" disabled>↶</button><button id="redoBtn" title="Ulangi (Ctrl+Y)" disabled>↷</button>
+    <details class="menu"><summary>Berkas ▾</summary><div>
+      <label>Impor denah sebagai latar (JPG, PNG, SVG)<input type="file" id="fileImport" accept=".jpg,.jpeg,.png,.webp,.svg"></label>
+      <label>Buka proyek (.json)<input type="file" id="fileProject" accept=".json"></label>
+      <button id="saveJSON">Simpan proyek (.json)</button>
+      <hr>
+      <button id="saveCSV">Unduh tabel analisis (.csv)</button>
+      <button id="savePNG">Unduh gambar tampilan (.png)</button>
+      <button id="printBtn">Cetak laporan</button>
+    </div></details>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="side">
+    <section>
+      <p class="eyebrow">PROYEK</p>
+      <input id="projectName" aria-label="Nama tanean">
+      <input id="projectAddress" aria-label="Lokasi / keterangan" placeholder="Lokasi / keterangan (desa, kabupaten)">
+      <label class="field">Mulai dari templat
+        <select id="templateSel"><option value="">— pilih templat —</option></select>
+      </label>
+      <p id="templateDesc" class="muted small">Templat dapat diubah bebas: geser massa, ubah ukuran, tambah rumah, putus atau sambung akses.</p>
+      <label class="field">Arah utara (derajat, searah jarum jam dari atas denah)
+        <input id="northDeg" type="number" step="5" value="0">
+      </label>
+    </section>
+    <section class="steps">
+      <p class="eyebrow">LANGKAH KERJA</p>
+      <ol>
+        <li><b>Siapkan denah</b> — pilih templat, atau <em>Berkas → Impor denah</em> lalu jiplak hasil survei.</li>
+        <li><b>Gambar massa &amp; ruang terbuka</b> — alat <kbd>▭</kbd>; tetapkan fungsi (tanean, langgar, roma, amper, dapor, kandhang…).</li>
+        <li><b>Hubungkan akses</b> — alat <kbd>⇄</kbd>, klik dua ruang, atau ruang lalu <em>Luar</em>.</li>
+        <li><b>Isi atribut</b> — hadap massa dan urutan senioritas rumah (1 = tonghuh).</li>
+        <li><b>Baca hasil</b> — warna kedalaman, graf, tabel, uji pola, dan 3D.</li>
+      </ol>
+    </section>
+    <section class="stats">
+      <div><strong id="kRooms">0</strong><small>ruang</small></div>
+      <div><strong id="kDepth">0</strong><small>depth maks.</small></div>
+      <div><strong id="kMean">0</strong><small>rerata depth</small></div>
+      <div><strong id="kRings">0</strong><small>cincin</small></div>
+    </section>
+    <section class="insight"><p class="eyebrow">TAFSIRAN OTOMATIS</p><div id="summary" class="small"></div></section>
+    <section><p class="eyebrow">FUNGSI RUANG</p><div id="legend" class="legend"></div><div id="depthscale" class="depthscale"></div></section>
+  </aside>
+
+  <section class="work">
+    <div class="pane on" data-pane="plan">
+      <div class="toolbar">
+        <div class="seg" id="toolSeg">
+          <button data-tool="select" class="on" title="Pilih, geser, ubah ukuran (V)">↖ Pilih</button>
+          <button data-tool="draw" title="Gambar ruang (R)">▭ Gambar ruang</button>
+          <button data-tool="link" title="Hubungkan akses (C)">⇄ Hubungkan</button>
+        </div>
+        <button id="luarBtn" hidden title="Hubungkan ruang terpilih ke luar">⊕ Luar</button>
+        <label class="mini">fungsi baru <select id="newFn"></select></label>
+        <div class="seg" id="colorSeg">
+          <button data-color="depth" class="on">Warna: kedalaman</button>
+          <button data-color="fn">fungsi</button>
+          <button data-color="integ">integrasi</button>
+        </div>
+        <label class="mini">Snap <select id="snapSel"><option>0.1</option><option>0.25</option><option selected>0.5</option><option>1</option></select> m</label>
+        <button id="fitBtn">Paskan</button>
+      </div>
+      <div class="plan-wrap">
+        <svg id="plan" data-tool="select" role="img" aria-label="Denah interaktif tanean"></svg>
+        <div class="underlay-bar" id="underlayBar" hidden>
+          Latar: lebar <input type="number" id="ulW" step="0.5"> m · opasitas <input type="range" id="ulOp" min="0.1" max="1" step="0.05" value="0.5"> <label><input type="checkbox" id="ulLock" checked> kunci</label> <button id="ulDel">hapus latar</button>
+        </div>
+        <div class="hint" id="hint">Klik ruang untuk memilih · seret untuk memindah · tarik kotak di sudut kanan-bawah untuk mengubah ukuran · roda mouse = zoom · seret area kosong = geser · Del = hapus</div>
+      </div>
+    </div>
+
+    <div class="pane" data-pane="three">
+      <div class="toolbar">
+        <div class="seg" id="viewSeg">
+          <button data-view="persp" class="on">Perspektif</button>
+          <button data-view="front">Tampak selatan</button>
+          <button data-view="back">Tampak utara</button>
+          <button data-view="east">Tampak timur</button>
+          <button data-view="west">Tampak barat</button>
+          <button data-view="top">Atas</button>
+        </div>
+        <label class="mini"><input type="checkbox" id="optRoof" checked> atap</label>
+        <label class="mini"><input type="checkbox" id="optLabel" checked> label</label>
+        <label class="mini"><input type="checkbox" id="optColor"> warna kedalaman</label>
+        <label class="mini">tinggi dinding <input type="range" id="optWall" min="0.6" max="1.6" step="0.05" value="1"></label>
+      </div>
+      <div class="three"><canvas id="cv3d" aria-label="Model 3D tanean"></canvas></div>
+      <p class="muted small" style="margin:6px 12px">Model dibangkitkan dari denah: massa diekstrusi, atap pelana mengikuti sisi panjang, langgar dan lumbung berpanggung, tanean dan lorong sebagai bidang tanah. Nama tampak mengikuti arah utara default (atas denah); bila arah utara diubah, baca tampak terhadap panah U.</p>
+    </div>
+
+    <div class="pane" data-pane="graph">
+      <div class="toolbar"><span class="mini">Akar (carrier) = Luar di bawah · setiap tingkat ke atas = satu langkah lebih dalam · garis = akses langsung</span></div>
+      <svg id="jgraph"></svg>
+    </div>
+
+    <div class="pane" data-pane="table">
+      <div class="table-wrap">
+        <table id="tbl"></table>
+        <div class="cards" id="shares"></div>
+      </div>
+    </div>
+
+    <div class="pane" data-pane="tests">
+      <div class="tests" id="tests"></div>
+    </div>
+
+    <div class="pane learn" data-pane="learn"><article id="learn">
+      <h2>Tanean lanjeng: pola tatanan massa dan kedalaman ruang</h2>
+      <p class="lead">Aplikasi ini membantu mahasiswa dan peneliti membaca permukiman tradisional Madura <em>tanean lanjeng</em> (juga ditulis <em>taneyan lanjhang</em>, <em>tanian lanjang</em>) dengan dua lensa: <b>pola tatanan massa</b> menurut kajian arsitektur dan budaya Madura, dan <b>konfigurasi ruang</b> menurut teori sintaksis ruang (<em>space syntax</em>).</p>
+
+      <p class="note small">📘 Buku panduan akademik: <a href="panduan-tanean-lanjeng.pdf" target="_blank">Bahasa Indonesia (PDF)</a> · <a href="panduan-tanean-lanjeng-en.pdf" target="_blank">English (PDF)</a> — berisi rumus, contoh hitung tangan, indikator uji pola, latihan, dan daftar pustaka.</p>
+
+      <h3>1. Apa itu tanean lanjeng?</h3>
+      <p><em>Tanean</em> berarti halaman, <em>lanjeng/lanjang</em> berarti panjang. Tanean lanjeng adalah sekelompok bangunan milik satu keluarga besar yang berjajar mengelilingi halaman bersama yang memanjang dari barat ke timur (Sattar, 2017; Tulistyantoro, 2005). Unsurnya meliputi rumah tinggal, langgar, dapur, kandang, halaman, dan pagar hidup; lokasinya dekat dengan lahan garapan (Tulistyantoro, 2005; Maningtyas &amp; Gunawan, 2017).</p>
+      <figure>
+        <svg class="illus" viewBox="0 0 760 330" role="img" aria-label="Model skematik tata letak tanean lanjeng">
+          <rect x="0" y="0" width="760" height="330" fill="#fbf8f2"/>
+          <rect x="130" y="125" width="520" height="85" fill="#ead9a8" stroke="#8a7a55" stroke-dasharray="6 4"/>
+          <text x="390" y="173" text-anchor="middle" font-size="16" font-weight="700" fill="#5b4a22">TANEAN (halaman memanjang barat–timur)</text>
+          <rect x="40" y="120" width="70" height="95" fill="#8fbf9a" stroke="#1d2433"/><text x="75" y="165" text-anchor="middle" font-size="13" font-weight="700">Langgar</text><text x="75" y="182" text-anchor="middle" font-size="11">hadap timur</text>
+          <g font-size="12" font-weight="700" text-anchor="middle">
+            <rect x="145" y="30" width="100" height="65" fill="#d39a78" stroke="#1d2433"/><rect x="145" y="95" width="100" height="25" fill="#f0c6a6" stroke="#1d2433"/><text x="195" y="62">Roma 1</text><text x="195" y="78" font-weight="400" font-size="11">tonghuh</text>
+            <rect x="265" y="30" width="100" height="65" fill="#d39a78" stroke="#1d2433"/><rect x="265" y="95" width="100" height="25" fill="#f0c6a6" stroke="#1d2433"/><text x="315" y="66">Roma 2</text>
+            <rect x="385" y="30" width="100" height="65" fill="#d39a78" stroke="#1d2433"/><rect x="385" y="95" width="100" height="25" fill="#f0c6a6" stroke="#1d2433"/><text x="435" y="66">Roma 3</text>
+            <rect x="505" y="30" width="100" height="65" fill="#d39a78" stroke="#1d2433"/><rect x="505" y="95" width="100" height="25" fill="#f0c6a6" stroke="#1d2433"/><text x="555" y="66">Roma 4</text>
+            <rect x="160" y="215" width="80" height="55" fill="#bdb6aa" stroke="#1d2433"/><text x="200" y="247">Dapor</text>
+            <rect x="250" y="215" width="80" height="55" fill="#aaa77f" stroke="#1d2433"/><text x="290" y="247">Kandhang</text>
+            <rect x="380" y="215" width="80" height="55" fill="#bdb6aa" stroke="#1d2433"/><text x="420" y="247">Dapor</text>
+            <rect x="470" y="215" width="80" height="55" fill="#aaa77f" stroke="#1d2433"/><text x="510" y="247">Kandhang</text>
+            <rect x="650" y="150" width="50" height="35" fill="#d9d3c7" stroke="#8a7a55"/><text x="675" y="140" font-size="11">masuk</text>
+          </g>
+          <g stroke="#9b4b33" stroke-width="2" fill="#9b4b33"><line x1="160" y1="300" x2="600" y2="300"/><path d="M600 294 L612 300 L600 306Z"/></g>
+          <text x="380" y="320" text-anchor="middle" font-size="12" fill="#9b4b33">barat → timur : urutan tua → muda</text>
+          <g transform="translate(720,50)"><path d="M0 -22 L8 6 L0 0 L-8 6Z" fill="#172033"/><text y="22" text-anchor="middle" font-weight="700" font-size="13">U</text></g>
+        </svg>
+        <figcaption>Model skematik yang dipakai templat "klasik", disusun dari deskripsi Tulistyantoro (2005), Hasan (2008), dan Heng &amp; Kusuma (2013). Ukuran hanya ilustratif.</figcaption>
+      </figure>
+
+      <h3>2. Kaidah tatanan massa yang diuji aplikasi</h3>
+      <table class="formula">
+        <tr><td>Langgar / kobhung di ujung barat</td><td>Langgar terletak di ujung paling barat tanean (Tulistyantoro, 2005; Heng &amp; Kusuma, 2013), menghadap ke timur sehingga seluruh halaman dapat diawasi dari sana (Hasan, 2008). Posisi barat memungkinkan langgar menghadap kiblat tanpa terhalang massa lain (Heng &amp; Kusuma, 2013).</td></tr>
+        <tr><td>Deret rumah di sisi utara, menghadap selatan</td><td>Rumah berada di sisi utara tanean dan menghadap ke selatan (Hasan, 2008; Tulistyantoro, 2005). Pada lahan padat, deret rumah dapat saling berhadapan (Tulistyantoro, 2005) — aplikasi menandainya sebagai variasi, bukan kesalahan.</td></tr>
+        <tr><td>Urutan barat → timur = tua → muda</td><td>Susunan rumah mengikuti hierarki keluarga: arah barat–timur menunjukkan urutan tua–muda; rumah induk (<em>tonghuh</em>) di barat, rumah anak perempuan dibangun di sebelah timur rumah orang tua (Tulistyantoro, 2005; Sattar, 2017).</td></tr>
+        <tr><td>Dapur dan kandang di sisi selatan</td><td>Dapur di selatan berhadapan dengan rumah, kandang di sampingnya (Hasan, 2008). Letak dapur dan kandang tidak baku; dapur dapat menempel pada rumah (Tulistyantoro, 2005).</td></tr>
+        <tr><td>Langgar sebagai ruang laki-laki, rumah sebagai ruang perempuan</td><td>Rumah adalah ruang perempuan yang tertutup; langgar adalah pusat kegiatan laki-laki: bekerja, menerima tamu, beristirahat, dan mewariskan nilai agama (Tulistyantoro, 2005; Heng &amp; Kusuma, 2013). Tamu laki-laki masuk melalui jalan masuk tanean dan diterima di langgar.</td></tr>
+        <tr><td>Tanean sebagai ruang pengikat</td><td>Analisis sintaksis ruang terhadap tanean lanjhang menunjukkan ruang terbuka bersama sebagai ruang paling terintegrasi yang menopang interaksi sosial (Santoso &amp; Setyabudi, 2025).</td></tr>
+      </table>
+      <p class="note"><b>Catatan keragaman.</b> Pola di atas adalah pola umum dari literatur. Di lapangan terdapat variasi: misalnya pada kampung batik Tanjung Bumi letak rumah induk dilaporkan berada di ujung timur, dan pola berubah pada permukiman Madura perantauan (Safeyah dkk.; Asikin dkk., 2020). Gunakan uji pola sebagai alat baca, bukan penilaian benar–salah atas permukiman nyata.</p>
+
+      <h3>3. Konsep kedalaman ruang (graf akses)</h3>
+      <div class="cols">
+        <div><h4>Simpul</h4><p>Setiap ruang (massa atau ruang terbuka) adalah satu simpul. Luar (<em>carrier</em>) menjadi akar.</p></div>
+        <div><h4>Garis</h4><p>Garis menyatakan akses langsung: pintu, lorong, atau peralihan tanpa melewati ruang lain.</p></div>
+        <div><h4>Kedalaman</h4><p>Jumlah langkah terpendek dari satu ruang ke ruang lain. Kedalaman dari Luar menunjukkan privasi relatif.</p></div>
+      </div>
+
+      <h3>4. Rumus</h3>
+      <table class="formula">
+        <tr><td>Total depth (TD)</td><td><code>TD<sub>i</sub> = Σ d<sub>ij</sub></code>, jumlah jarak langkah terpendek dari ruang i ke semua ruang lain.</td></tr>
+        <tr><td>Mean depth (MD)</td><td><code>MD<sub>i</sub> = TD<sub>i</sub> / (k − 1)</code>, k = jumlah simpul termasuk Luar.</td></tr>
+        <tr><td>Relative asymmetry (RA)</td><td><code>RA<sub>i</sub> = 2(MD<sub>i</sub> − 1) / (k − 2)</code>; 0 = sangat terintegrasi, 1 = sangat tersegregasi.</td></tr>
+        <tr><td>Nilai D<sub>k</sub></td><td><code>D<sub>k</sub> = 2{k[log<sub>2</sub>((k + 2)/3) − 1] + 1} / [(k − 1)(k − 2)]</code>, RA untuk graf "berlian" berukuran k.</td></tr>
+        <tr><td>Real relative asymmetry (RRA)</td><td><code>RRA<sub>i</sub> = RA<sub>i</sub> / D<sub>k</sub></code>, agar graf berukuran berbeda dapat dibandingkan.</td></tr>
+        <tr><td>Integrasi (i)</td><td><code>i = 1 / RRA</code>; makin besar makin mudah dicapai dari seluruh ruang.</td></tr>
+        <tr><td>Control value (CV)</td><td><code>CV<sub>i</sub> = Σ<sub>j∈N(i)</sub> 1 / c<sub>j</sub></code>, c<sub>j</sub> = jumlah koneksi tetangga j.</td></tr>
+        <tr><td>Cincin</td><td><code>E − V + C</code> (garis − simpul + komponen); 0 = graf pohon, &gt;0 = ada rute alternatif.</td></tr>
+      </table>
+      <p class="muted small">Rumus mengikuti Hillier &amp; Hanson (1984). Ruang yang tidak terhubung ke Luar dikeluarkan dari perhitungan integrasi dan diberi peringatan.</p>
+
+      <h3>5. Glosarium</h3>
+      <dl class="gloss">
+        <dt>Tanean / taneyan / tanian</dt><dd>Halaman bersama; tanean lanjeng = halaman panjang.</dd>
+        <dt>Langgar / langghar / kobhung</dt><dd>Bangunan ibadah keluarga di ujung barat; di Pamekasan disebut pula kobung (Hasan, 2008).</dd>
+        <dt>Roma</dt><dd>Rumah tinggal (Maningtyas &amp; Gunawan, 2017).</dd>
+        <dt>Tonghuh / tongghuh</dt><dd>Rumah induk/asal keluarga (Tulistyantoro, 2005; Sattar, 2017).</dd>
+        <dt>Amper / serambi</dt><dd>Bagian depan rumah tempat menerima tamu perempuan (Tulistyantoro, 2005). Di aplikasi dimodelkan sebagai ruang tersendiri.</dd>
+        <dt>Dapor, kandhang</dt><dd>Dapur dan kandang ternak (Maningtyas &amp; Gunawan, 2017).</dd>
+        <dt>Carrier</dt><dd>Ruang luar sebagai akar graf akses (Hillier &amp; Hanson, 1984).</dd>
+      </dl>
+
+      <h3>6. Latihan</h3>
+      <div class="quiz" id="quiz"></div>
+
+      <h3>7. Keterbatasan</h3>
+      <ul class="small">
+        <li>Graf akses dibangun dari koneksi yang Anda tetapkan; hasil hanya seakurat data survei.</li>
+        <li>Rumah dimodelkan sebagai dua ruang (amper + roma). Jika ingin satu ruang, hapus amper dan hubungkan roma langsung ke tanean.</li>
+        <li>Uji pola memakai posisi titik pusat massa terhadap tanean terbesar; massa yang sangat tidak beraturan perlu dibaca manual.</li>
+        <li>Model 3D bersifat skematik (atap pelana generik), bukan rekonstruksi tipe atap rumah Madura (bangsal, pegun, trompesan).</li>
+        <li>Impor DXF/DWG belum tersedia; ekspor denah ke JPG/PNG/SVG lalu jiplak sebagai latar.</li>
+      </ul>
+
+      <h3>8. Cara mengutip aplikasi ini</h3>
+      <div class="cite" id="cite"></div>
+
+      <h3>9. Daftar pustaka</h3>
+      <ol class="refs">
+        <li>Asikin, D., Antariksa, Wulandari, L. D., &amp; Rukmi, W. I. (2020). Space configuration as an adaptation element of Madurese migrant urban settlements in Malang. <em>Journal of Architecture and Urbanism</em>. https://doi.org/10.3846/jau.2019.6584</li>
+        <li>Hasan, N. (2008). Kobung (bangunan tradisional pewaris nilai masyarakat Madura). <em>KARSA, 13</em>(1).</li>
+        <li>Heng, J., &amp; Kusuma, A. B. (2013). Konsepsi langgar sebagai ruang sakral pada tanean lanjang. <em>Jurnal Arsitektur Komposisi, 10</em>(4), 217–224.</li>
+        <li>Hillier, B., &amp; Hanson, J. (1984). <em>The social logic of space</em>. Cambridge University Press.</li>
+        <li>Humaidi, Z. (2020). Islam in Madurese's cosmological interpretation: Structural analysis of tanean lanjeng in Madura. <em>KARSA, 28</em>(2). https://doi.org/10.19105/karsa.v28i2.3057</li>
+        <li>Maningtyas, R. T., &amp; Gunawan, A. (2017). Taneyan lanjhang, study of home garden design based local culture of Madura. <em>IOP Conference Series: Earth and Environmental Science, 91</em>, 012022. https://doi.org/10.1088/1755-1315/91/1/012022</li>
+        <li>Ramadhani, B. S., Xian, G. E., Hidayat, R. T., Rosyad, A. N., Irvansyah, &amp; Novianto, D. (2024). Spatial analysis of Indonesian vernacular houses in three regions towards sustainable architecture development. In <em>Proceedings of the 5th Borneo International Conference (BICAME 2024)</em> (ASSEHR 882, pp. 159–175). https://doi.org/10.2991/978-2-38476-329-0_14</li>
+        <li>Safeyah, M., Elviana, E., Takarini, N., &amp; Sutejo, A. The changes of the spatial pattern of tanean lanjang in Kampung Batik Tanjung Bumi. <em>TESA Arsitektur</em> (Universitas Katolik Soegijapranata). https://journal.unika.ac.id/index.php/tesa/article/view/1123</li>
+        <li>Santoso, D. K., &amp; Setyabudi, I. (2025). Memetakan budaya dalam analisis ruang: Memahami ruang komunal pada masyarakat Madura dengan space syntax. <em>TRANSFORM, 4</em>(1), 1–9. https://doi.org/10.30872/transform.v4i1.2846</li>
+        <li>Sattar, A. (2017). Tanian lanjang: Pola tata ruang dan kekerabatan masyarakat Madura. <em>Sabda: Jurnal Kajian Kebudayaan, 10</em>(2). https://ejournal.undip.ac.id/index.php/sabda/article/view/13286</li>
+        <li>Setiani, S., Setiawan, E., &amp; Huang, W.-C. (2022). Taneyan lanjang shared home gardens and sustainable rural livelihoods of ethnic Madurese in Madura Island, Indonesia. <em>Sustainability, 14</em>(10), 5960. https://doi.org/10.3390/su14105960</li>
+        <li>Tulistyantoro, L. (2005). Makna ruang pada tanean lanjang di Madura. <em>Dimensi Interior, 3</em>(2), 137–152.</li>
+      </ol>
+      <p class="muted small"><b>Bacaan lanjut:</b> de Jonge, H. (1989). <em>Madura dalam empat zaman: Pedagang, perkembangan ekonomi, dan Islam</em>. Gramedia. · Wiryoprawiro, Z. M. (1986). <em>Arsitektur tradisional Madura Sumenep dengan pendekatan historis dan deskriptif</em>. Laboratorium Arsitektur Tradisional FTSP ITS.</p>
+
+      <h3>Disklamer</h3>
+      <p class="small muted">Aplikasi ini adalah alat bantu belajar dan analisis. Hasil perhitungan bergantung pada data yang dimasukkan pengguna dan tidak menggantikan kajian lapangan. Kaidah tatanan massa diringkas dari literatur yang dikutip dan dapat berbeda di setiap lokasi. Hak cipta aplikasi © Pindo Tutuko; lihat <a href="https://pindotutuko.id/disklamer/">Disklamer dan Hak Cipta pindotutuko.id</a>. Dibuat oleh Pindo Tutuko.</p>
+    </article></div>
+
+    <div class="pane learn" data-pane="ver"><article>
+      <h2>Riwayat versi</h2>
+      <div class="ver"><b>v1.0 · 8 Desember 2026</b>Rilis pertama: denah 2D interaktif (gambar, geser, ubah ukuran, latar jiplak), graf akses &amp; justified graph, tabel TD/MD/RA/RRA/integrasi/CV, uji pola tatanan massa tanean lanjeng (8 indikator berbasis literatur), model 3D &amp; tampak, tiga templat (klasik, berhadapan, keluarga inti), materi Belajar, cara mengutip, dan buku panduan akademik (Indonesia &amp; Inggris).</div>
+    </article></div>
+  </section>
+
+  <aside class="inspect" id="inspect">
+    <p class="eyebrow">RUANG TERPILIH</p>
+    <div id="inspBody"></div>
+  </aside>
+</main>
+
+<a class="pt-home-link" id="ptGuideLocal" href="panduan-tanean-lanjeng.pdf" hidden>📘 Panduan</a>
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/templates.js?v=1"></script>
+<script src="js/analysis.js?v=1"></script>
+<script src="js/view3d.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+<script src="/wp-content/themes/pindotutuko/assets/pt-back.js?v=8" defer></script>
+</body>
+</html>
