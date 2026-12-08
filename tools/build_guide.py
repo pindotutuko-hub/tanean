@@ -28,7 +28,7 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else 'panduan.pdf'
 D = json.load(open('/home/claude/guide/data.json'))
 IMG = '/home/claude/guide/img/'
 INK = colors.HexColor('#172033'); ACC = colors.HexColor('#9b4b33'); MUT = colors.HexColor('#5d6779')
-VER = '1.1'
+VER = '1.1.1'
 
 import re as _re
 def FX(t):
@@ -398,6 +398,7 @@ table([[T('Istilah', 'Term'), T('Arti', 'Meaning')],
       [5.2, 11.0])
 P(T('Lampiran B. Riwayat Versi', 'Appendix B. Version History'), 'h1')
 table([[T('Versi', 'Version'), T('Tanggal', 'Date'), T('Perubahan', 'Changes')],
+       ['1.1.1', T('8 Desember 2026', '8 December 2026'), T('Label denah menyesuaikan ukuran kotak dan zoom, nama panjang dipecah baris, garis akses digambar tepi ke tepi.', 'Plan labels fit their boxes and the zoom level, long names wrap, access lines run edge to edge.')],
        ['1.1', T('8 Desember 2026', '8 December 2026'), T('Istilah diselaraskan dengan kajian Tanean Lanjhang (kobhung, tongghuh, teras, hierarki senioritas); fungsi kamar mandi luar, penampung air, gudang; isian kondisi organisasi ruang (utuh/adaptif/terurai) dan catatan status prinsip ruang (bertahan/berubah/hilang); rujukan dilengkapi.', 'Terms aligned with Tanean Lanjhang studies (kobhung, tongghuh, teras, seniority hierarchy); outdoor bathroom, water reservoir and storehouse functions; compound condition field (intact/adaptive/decomposed) and principle-status notes (retained/changed/lost); references completed.')],
        ['1.0.1', T('8 Desember 2026', '8 December 2026'), T('Nama aplikasi menjadi Tanean Lanjhang Depth Calculation; ejaan istilah diseragamkan menjadi "Tanean Lanjhang".', 'App renamed Tanean Lanjhang Depth Calculation; the term is spelled "Tanean Lanjhang" throughout.')],
        ['1.0', T('8 Desember 2026', '8 December 2026'), T('Rilis pertama: denah 2D, graf akses dan justified graph, tabel sintaksis ruang, uji pola tatanan massa (8 indikator), model 3D dan tampak, tiga templat, materi Belajar, cara mengutip, buku panduan akademik Indonesia dan Inggris.', 'First release: 2D plan, access graph and justified graph, space syntax table, mass-arrangement pattern test (8 indicators), 3D model and elevations, three templates, Learn material, citation guide, academic guidebook in Indonesian and English.')]],

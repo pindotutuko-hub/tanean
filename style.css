@@ -50,8 +50,8 @@ kbd{background:#eef1f6;border:1px solid var(--line);border-radius:4px;padding:0 
 #plan .room{cursor:move}#plan[data-tool=link] .room{cursor:pointer}
 #plan .room.sel rect.body{stroke:#174ea6;stroke-width:.2}
 #plan .room.from rect.body{stroke:#f08a4b;stroke-width:.25}
-#plan .rname{text-anchor:middle;font-weight:700;fill:#172033;pointer-events:none;paint-order:stroke;stroke:#ffffffc0;stroke-width:.12}
-#plan .rdepth{text-anchor:middle;fill:#283246;pointer-events:none;paint-order:stroke;stroke:#ffffffc0;stroke-width:.08}
+#plan .rname{text-anchor:middle;font-weight:700;fill:#111827;pointer-events:none;paint-order:stroke;stroke:#ffffffd9;stroke-width:.14;stroke-linejoin:round}
+#plan .rdepth{text-anchor:middle;font-weight:600;fill:#1f2937;pointer-events:none;paint-order:stroke;stroke:#ffffffd9;stroke-width:.1;stroke-linejoin:round}
 #plan .link{stroke:#2b6cb0;stroke-width:.12;stroke-dasharray:.35 .25;pointer-events:none}
 #plan .door{fill:#2b6cb0;pointer-events:none}
 #plan .outdoor{fill:#c4603d;pointer-events:none}#plan .outtxt{fill:#c4603d;font-weight:700;text-anchor:middle;pointer-events:none}

@@ -28,7 +28,7 @@
   function klasik() {
     var rooms = [
       R('t', 'Tanean', 'tanean', 6, 8, 36, 8),
-      R('p', 'Akses masuk (timur)', 'pintu', 42, 10.5, 4, 3),
+      R('p', 'Akses masuk', 'pintu', 42, 10, 5, 4),
       R('l', 'Kobhung', 'langgar', 0, 9, 5, 6, { hadap: 'T' })
     ];
     var links = [['out', 'p'], ['p', 't'], ['t', 'l']];
@@ -43,7 +43,7 @@
     rooms.push(R('k1', 'Kandang 1', 'kandang', 14.5, 16.5, 5.5, 4.5, { hadap: 'U' }));
     rooms.push(R('d2', 'Dapur 2', 'dapur', 22, 16.5, 6, 4.5, { hadap: 'U' }));
     rooms.push(R('k2', 'Kandang 2', 'kandang', 28.5, 16.5, 5.5, 4.5, { hadap: 'U' }));
-    rooms.push(R('s', 'Penampung air', 'sumur', 36, 16.5, 3, 3));
+    rooms.push(R('s', 'Penampung air', 'sumur', 35.5, 16.5, 5, 4.5));
     ['d1', 'k1', 'd2', 'k2', 's'].forEach(function (id) { links.push(['t', id]); });
     return { name: 'Tanean Lanjhang klasik (4 rumah, satu deret)', north: 0, rooms: rooms, links: links };
   }
@@ -51,7 +51,7 @@
   function berhadapan() {
     var rooms = [
       R('t', 'Tanean', 'tanean', 6, 8, 28, 8),
-      R('p', 'Akses masuk (timur)', 'pintu', 34, 10.5, 4, 3),
+      R('p', 'Akses masuk', 'pintu', 34, 10, 5, 4),
       R('l', 'Kobhung', 'langgar', 0, 9, 5, 6, { hadap: 'T' })
     ];
     var links = [['out', 'p'], ['p', 't'], ['t', 'l']];

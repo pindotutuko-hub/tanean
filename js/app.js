@@ -7,7 +7,7 @@
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var NS = 'http://www.w3.org/2000/svg';
-  var VERSION = '1.1';
+  var VERSION = '1.1.1';
   var STORE = 'tanean-lanjeng-v1';
 
   var S = { name: '', address: '', north: 0, kondisi: '', prinsip: {}, rooms: [], links: [], underlay: null };
@@ -83,7 +83,7 @@
     var w = b.x1 - b.x0 + pad * 2, h = b.y1 - b.y0 + pad * 2 + 2;
     var s = Math.max(w / W, h / H);
     ui.view = { x: (b.x0 + b.x1) / 2 - W * s / 2, y: (b.y0 + b.y1) / 2 - H * s / 2 - 1, s: s };
-    applyView();
+    applyView(); if (AN) drawPlan();
   }
   function applyView() {
     var W = svg.clientWidth || 800, H = svg.clientHeight || 540, v = ui.view;
@@ -118,16 +118,76 @@
     var b = bbox(), d = [[r.x - b.x0, 'W'], [b.x1 - (r.x + r.w), 'E'], [r.y - b.y0, 'N'], [b.y1 - (r.y + r.h), 'S']].sort(function (p, q) { return p[0] - q[0]; })[0][1];
     return { W: { x: r.x, y: r.y + r.h / 2, dx: -1, dy: 0 }, E: { x: r.x + r.w, y: r.y + r.h / 2, dx: 1, dy: 0 }, N: { x: r.x + r.w / 2, y: r.y, dx: 0, dy: -1 }, S: { x: r.x + r.w / 2, y: r.y + r.h, dx: 0, dy: 1 } }[d];
   }
+
+  /* label ruang: muat di dalam kotak, pecah baris, ukur panjang nyata bila tersedia */
+  function splitName(name) {
+    var p = String(name).split(/\s+[–-]\s+/);
+    if (p.length > 1) return [p[0], p.slice(1).join(' – ')];
+    var w = String(name).split(' ');
+    if (w.length > 2 && name.length > 14) { var h = Math.ceil(w.length / 2); return [w.slice(0, h).join(' '), w.slice(h).join(' ')]; }
+    return [String(name)];
+  }
+  function measure(t) { try { return t.getComputedTextLength ? t.getComputedTextLength() : 0; } catch (e) { return 0; } }
+  function fitText(t, maxW, fs, minFs) { // perkecil sampai muat; elipsis hanya bila di bawah ukuran minimum
+    var L = measure(t); if (!L) return fs;
+    for (var k = 0; k < 4 && L > maxW && fs > minFs; k++) { fs = Math.max(minFs, fs * maxW / L * 0.97); t.setAttribute('font-size', fs); L = measure(t); }
+    var txt = t.textContent;
+    while (L > maxW * 1.02 && txt.length > 3) { txt = txt.slice(0, -2); t.textContent = txt + '…'; L = measure(t); }
+    return fs;
+  }
+  function layouts(name) {
+    name = String(name); var out = [[name]];
+    var d = name.split(/\s+[–-]\s+/);
+    var halve = function (str) { var w = str.split(' '); if (w.length < 2) return [str]; var best = null; for (var i = 1; i < w.length; i++) { var A = w.slice(0, i).join(' '), B = w.slice(i).join(' '), m = Math.max(A.length, B.length); if (!best || m < best[2]) best = [A, B, m]; } return [best[0], best[1]]; };
+    if (d.length > 1) { var sub = d.slice(1).join(' – '); out.push([d[0], sub]); var hs = halve(sub); if (hs.length > 1) out.push([d[0], hs[0], hs[1]]); }
+    else { var h = halve(name); if (h.length > 1) out.push(h); }
+    var words = name.split(/\s+/); if (words.length > 2) out.push(words);
+    return out;
+  }
+  function drawLabel(g, r, n) {
+    var px = ui.view ? ui.view.s : 0.05, minFs = 9.5 * px;          // ±9,5 px di layar
+    var vert = r.h > r.w * 1.6;                                      // kotak tinggi-ramping: boleh tegak
+    var W = vert ? r.h : r.w, H = vert ? r.w : r.h, pad = Math.min(0.3, W * 0.06);
+    var info = (n.reachable ? 'depth ' + n.depth : 'tak terjangkau') + ' · ' + (r.w * r.h).toFixed(1) + ' m²' + (ui.color === 'integ' && n.integ != null ? ' · i ' + n.integ.toFixed(2) : '');
+    var infoShort = (n.reachable ? 'd' + n.depth : '×') + ' · ' + Math.round(r.w * r.h) + ' m²';
+    function score(L, withInfo) {
+      var m = L.reduce(function (x, l, i) { return Math.max(x, l.length * (i ? 0.85 : 1)); }, 1);
+      return Math.min(1.0, (W - 2 * pad) / (m * 0.64), H / (L.length * 1.18 + (withInfo ? 1.05 : 0.3)));
+    }
+    var best = null;
+    layouts(r.name).forEach(function (L) { [true, false].forEach(function (wi) { var f = score(L, wi); var v = f * (wi ? 1.12 : 1) * (1 - 0.15 * (L.length - 1)); if (!best || v > best.v) best = { L: L, fs: f, wi: wi, v: v }; }); });
+    // utamakan menampilkan info bila huruf tetap terbaca
+    var wi = layouts(r.name).map(function (L) { return { L: L, fs: score(L, true), v: score(L, true) * (1 - 0.15 * (L.length - 1)) }; }).sort(function (x, y) { return y.v - x.v; })[0];
+    if (wi.fs >= minFs * 1.1) best = { L: wi.L, fs: wi.fs, wi: true };
+    var lines = best.L, fs = Math.max(best.fs, minFs), showInfo = best.wi;
+    var ifs = Math.max(fs * 0.78, minFs * 0.9), infoTxt = info.length * ifs * 0.55 > W - 2 * pad ? infoShort : info;
+    if (showInfo && infoTxt.length * ifs * 0.55 > W - 2 * pad) showInfo = false;
+    var cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+    var gl = el('g', vert ? { transform: 'rotate(-90 ' + cx + ' ' + cy + ')' } : {}, g);
+    var lh = fs * 1.18, total = lines.length * lh + (showInfo ? ifs * 1.15 : 0), y0 = cy - total / 2 + fs * 0.82;
+    lines.forEach(function (ln, i) {
+      var f = i ? Math.max(fs * 0.85, minFs) : fs;
+      var t = el('text', { class: 'rname', x: cx, y: y0 + i * lh, 'font-size': f }, gl); t.textContent = ln;
+      fitText(t, W - 2 * pad, f, minFs);
+    });
+    if (showInfo) { var d = el('text', { class: 'rdepth', x: cx, y: y0 + lines.length * lh - fs * 0.1, 'font-size': ifs }, gl); d.textContent = infoTxt; fitText(d, W - 2 * pad, ifs, minFs * 0.9); }
+    var tt = el('title', {}, g); tt.textContent = r.name + ' — ' + info;
+  }
+  function edgeLine(a, b) { // garis akses dari tepi ke tepi (titik terdekat), bukan dari pusat ke pusat
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+    var bc = { x: b.x + b.w / 2, y: b.y + b.h / 2 }, ac = { x: a.x + a.w / 2, y: a.y + a.h / 2 };
+    var pa = { x: clamp(bc.x, a.x, a.x + a.w), y: clamp(bc.y, a.y, a.y + a.h) };
+    var pb = { x: clamp(pa.x, b.x, b.x + b.w), y: clamp(pa.y, b.y, b.y + b.h) };
+    pa = { x: clamp(pb.x, a.x, a.x + a.w), y: clamp(pb.y, a.y, a.y + a.h) };
+    return [pa.x, pa.y, pb.x, pb.y];
+  }
   function drawPlan() {
     G.rooms.innerHTML = ''; G.links.innerHTML = ''; G.over.innerHTML = '';
     S.rooms.forEach(function (r) {
       var f = FN[r.fn] || FN.lainnya, n = AN.nodes[r.id];
       var g = el('g', { class: 'room' + (f.h ? '' : ' open') + (ui.sel === r.id ? ' sel' : '') + (ui.from === r.id ? ' from' : ''), 'data-id': r.id }, G.rooms);
       el('rect', { class: 'body', x: r.x, y: r.y, width: r.w, height: r.h, fill: roomColor(r), 'fill-opacity': f.h ? 0.92 : 0.75 }, g);
-      var fs = Math.max(0.35, Math.min(0.9, Math.min(r.w / Math.max(6, r.name.length * 0.55), r.h / 3.2)));
-      var t = el('text', { class: 'rname', x: r.x + r.w / 2, y: r.y + r.h / 2 - fs * 0.15, 'font-size': fs }, g); t.textContent = r.name;
-      var d = el('text', { class: 'rdepth', x: r.x + r.w / 2, y: r.y + r.h / 2 + fs * 1.05, 'font-size': fs * 0.75 }, g);
-      d.textContent = (n.reachable ? 'depth ' + n.depth : 'tak terjangkau') + ' · ' + (r.w * r.h).toFixed(1) + ' m²' + (ui.color === 'integ' && n.integ != null ? ' · i ' + n.integ.toFixed(2) : '');
+      drawLabel(g, r, n);
       if (r.hadap) { // penanda hadap
         var m = { U: [0, -1], S: [0, 1], T: [1, 0], B: [-1, 0] }[r.hadap];
         if (m) { var cx = r.x + r.w / 2 + m[0] * (r.w / 2 - 0.35), cy = r.y + r.h / 2 + m[1] * (r.h / 2 - 0.35), z = 0.28;
@@ -146,7 +206,7 @@
       var a = room(l[0]), b = room(l[1]); if (!a || !b) return;
       var s = shared(a, b);
       if (s) el('circle', { class: 'door', cx: s.x, cy: s.y, r: 0.32 }, G.links);
-      else el('line', { class: 'link', x1: a.x + a.w / 2, y1: a.y + a.h / 2, x2: b.x + b.w / 2, y2: b.y + b.h / 2 }, G.links);
+      else { var e = edgeLine(a, b); el('line', { class: 'link', x1: e[0], y1: e[1], x2: e[2], y2: e[3] }, G.links); el('circle', { class: 'door', cx: e[2], cy: e[3], r: 0.22 }, G.links); el('circle', { class: 'door', cx: e[0], cy: e[1], r: 0.22 }, G.links); }
     });
   }
 
@@ -198,7 +258,7 @@
   });
   svg.addEventListener('wheel', function (e) {
     e.preventDefault(); var p = pt(e), k = e.deltaY < 0 ? 0.88 : 1.14, v = ui.view;
-    v.x = p.x - (p.x - v.x) * k; v.y = p.y - (p.y - v.y) * k; v.s *= k; applyView();
+    v.x = p.x - (p.x - v.x) * k; v.y = p.y - (p.y - v.y) * k; v.s *= k; applyView(); clearTimeout(drawPlan.t); drawPlan.t = setTimeout(drawPlan, 120);
   }, { passive: false });
 
   function toggleLink(a, b) {
