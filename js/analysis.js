@@ -1,6 +1,6 @@
-/* Tanean Lanjeng Depth Calculation — modul analisis
+/* Tanean Lanjhang Depth Calculation — modul analisis
  * Graf akses (access graph) + ukuran sintaksis ruang (Hillier & Hanson, 1984)
- * dan uji pola tatanan massa tanean lanjeng.
+ * dan uji pola tatanan massa tanean lanjhang.
  * Dibuat oleh Pindo Tutuko
  */
 (function (root) {

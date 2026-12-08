@@ -1,4 +1,4 @@
-# Buku Panduan Akademik — Tanean Lanjeng Depth Calculation
+# Buku Panduan Akademik — Tanean Lanjhang Depth Calculation
 # Dibuat oleh Pindo Tutuko
 import json, sys, math
 from reportlab.lib.pagesizes import A4
@@ -28,7 +28,7 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else 'panduan.pdf'
 D = json.load(open('/home/claude/guide/data.json'))
 IMG = '/home/claude/guide/img/'
 INK = colors.HexColor('#172033'); ACC = colors.HexColor('#9b4b33'); MUT = colors.HexColor('#5d6779')
-VER = '1.0'
+VER = '1.0.1'
 
 import re as _re
 def FX(t):
@@ -64,7 +64,7 @@ class Doc(BaseDocTemplate):
 def on_page(c, d):
     c.saveState()
     c.setFont('Sans', 8); c.setFillColor(MUT)
-    c.drawString(2.2 * cm, 1.3 * cm, T('Buku Panduan Akademik · Tanean Lanjeng Depth Calculation v', 'Academic Guidebook · Tanean Lanjeng Depth Calculation v') + VER)
+    c.drawString(2.2 * cm, 1.3 * cm, T('Buku Panduan Akademik · Tanean Lanjhang Depth Calculation v', 'Academic Guidebook · Tanean Lanjhang Depth Calculation v') + VER)
     c.drawRightString(A4[0] - 2.2 * cm, 1.3 * cm, str(d.page))
     c.drawString(2.2 * cm, A4[1] - 1.3 * cm, T('Dibuat oleh Pindo Tutuko · pindotutuko.id', 'Created by Pindo Tutuko · pindotutuko.id'))
     c.setStrokeColor(colors.HexColor('#dfe3ea')); c.line(2.2 * cm, A4[1] - 1.45 * cm, A4[0] - 2.2 * cm, A4[1] - 1.45 * cm)
@@ -87,7 +87,7 @@ def on_cover(c, d):
     c.setFillColor(colors.HexColor('#f2c14e')); c.setFont('Sans-B', 11)
     c.drawString(3 * cm, H - 4 * cm, T('BUKU PANDUAN AKADEMIK', 'ACADEMIC GUIDEBOOK'))
     c.setFillColor(colors.white); c.setFont('Sans-B', 30)
-    c.drawString(3 * cm, H - 5.6 * cm, 'Tanean Lanjeng')
+    c.drawString(3 * cm, H - 5.6 * cm, 'Tanean Lanjhang')
     c.drawString(3 * cm, H - 6.9 * cm, 'Depth Calculation')
     c.setFont('Serif', 12.5); c.setFillColor(colors.HexColor('#cfd6e4'))
     c.drawString(3 * cm, H - 8.1 * cm, T('Pola tatanan massa dan kedalaman ruang', 'Building-mass arrangement and spatial depth'))
@@ -101,7 +101,7 @@ def on_cover(c, d):
     c.restoreState()
 
 doc = Doc(OUT, pagesize=A4, leftMargin=2.4 * cm, rightMargin=2.4 * cm, topMargin=2.2 * cm, bottomMargin=2.2 * cm,
-          title=T('Buku Panduan Akademik — Tanean Lanjeng Depth Calculation', 'Academic Guidebook — Tanean Lanjeng Depth Calculation'),
+          title=T('Buku Panduan Akademik — Tanean Lanjhang Depth Calculation', 'Academic Guidebook — Tanean Lanjhang Depth Calculation'),
           author='Pindo Tutuko', subject=T('Dibuat oleh Pindo Tutuko', 'Created by Pindo Tutuko'), creator='Dibuat oleh Pindo Tutuko')
 fr = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id='f')
 doc.addPageTemplates([PageTemplate('cover', [Frame(0, 0, A4[0], A4[1])], onPage=on_cover), PageTemplate('main', [fr], onPage=on_page)])
@@ -130,10 +130,10 @@ S.append(NextPageTemplate('main')); S.append(PageBreak())
 
 # ---------------- Disklamer ----------------
 P(T('Disklamer dan Hak Cipta', 'Disclaimer and Copyright'), 'h1')
-P(T('Buku ini adalah panduan akademik untuk aplikasi web <b>Tanean Lanjeng Depth Calculation</b> versi ' + VER + ' yang tersedia di pindotutuko.id. Aplikasi dan buku ini disusun sebagai alat bantu belajar dan analisis. Hasil perhitungan sepenuhnya bergantung pada data denah dan akses yang dimasukkan pengguna; aplikasi tidak menggantikan survei lapangan, wawancara, maupun penilaian ahli.',
-    'This book is the academic guide to the web application <b>Tanean Lanjeng Depth Calculation</b> version ' + VER + ', available at pindotutuko.id. The app and this book are learning and analysis aids. Results depend entirely on the plan and access data entered by the user; the app does not replace fieldwork, interviews or expert judgement.'))
-P(T('Kaidah tatanan massa tanean lanjeng yang dipakai dalam uji pola diringkas dari literatur yang dikutip. Permukiman nyata dapat berbeda menurut wilayah, lahan, sistem waris, ekonomi, dan perubahan zaman. Skor uji pola tidak menilai baik–buruknya sebuah permukiman.',
-    'The tanean lanjeng arrangement rules used in the pattern test are summarised from the cited literature. Real settlements vary by region, land, inheritance, economy and change over time. The pattern score does not judge whether a settlement is good or bad.'))
+P(T('Buku ini adalah panduan akademik untuk aplikasi web <b>Tanean Lanjhang Depth Calculation</b> versi ' + VER + ' yang tersedia di pindotutuko.id. Aplikasi dan buku ini disusun sebagai alat bantu belajar dan analisis. Hasil perhitungan sepenuhnya bergantung pada data denah dan akses yang dimasukkan pengguna; aplikasi tidak menggantikan survei lapangan, wawancara, maupun penilaian ahli.',
+    'This book is the academic guide to the web application <b>Tanean Lanjhang Depth Calculation</b> version ' + VER + ', available at pindotutuko.id. The app and this book are learning and analysis aids. Results depend entirely on the plan and access data entered by the user; the app does not replace fieldwork, interviews or expert judgement.'))
+P(T('Kaidah tatanan massa tanean lanjhang yang dipakai dalam uji pola diringkas dari literatur yang dikutip. Permukiman nyata dapat berbeda menurut wilayah, lahan, sistem waris, ekonomi, dan perubahan zaman. Skor uji pola tidak menilai baik–buruknya sebuah permukiman.',
+    'The tanean lanjhang arrangement rules used in the pattern test are summarised from the cited literature. Real settlements vary by region, land, inheritance, economy and change over time. The pattern score does not judge whether a settlement is good or bad.'))
 P(T('Hak cipta aplikasi dan buku © 2026 Pindo Tutuko. Buku boleh dipakai untuk pendidikan dan penelitian dengan mencantumkan sumber. Dilarang memperjualbelikan, mengubah, atau mendistribusikan ulang aplikasi tanpa izin tertulis. Ketentuan lengkap: https://pindotutuko.id/disklamer/.',
     'Copyright of the app and book © 2026 Pindo Tutuko. The book may be used for teaching and research with attribution. Selling, modifying or redistributing the app without written permission is not allowed. Full terms: https://pindotutuko.id/disklamer/.'))
 P(T('Semua rujukan dalam buku ini telah diperiksa keberadaannya pada sumber daring penerbit atau repositori. Bila pembaca menemukan kekeliruan, mohon sampaikan melalui pindotutuko.id.',
@@ -141,10 +141,10 @@ P(T('Semua rujukan dalam buku ini telah diperiksa keberadaannya pada sumber dari
 
 # ---------------- Prakata ----------------
 P(T('Prakata', 'Preface'), 'h1')
-P(T('Tanean lanjeng adalah salah satu pola permukiman Nusantara yang paling jelas memperlihatkan hubungan antara susunan massa bangunan, kekerabatan, dan keyakinan. Bagi mahasiswa arsitektur, pola ini adalah bahan belajar yang kaya: dari denah yang sederhana, kita dapat membaca urutan generasi, pembagian ruang laki-laki dan perempuan, arah kiblat, serta cara sebuah keluarga besar mengatur siapa boleh masuk sampai sejauh mana.',
-    'Tanean lanjeng is one of the Indonesian settlement patterns that most clearly shows the link between building arrangement, kinship and belief. For architecture students it is rich material: from a simple plan we can read the order of generations, the division of men\'s and women\'s space, the qibla direction, and how an extended family controls how far visitors may enter.'))
-P(T('Aplikasi Tanean Lanjeng Depth Calculation melanjutkan aplikasi Javanese House Depth Calculation. Jika aplikasi rumah Jawa membaca kedalaman ruang di dalam satu rumah, aplikasi ini membaca <i>kelompok massa</i> di sekitar satu halaman bersama, dan menambahkan uji pola tatanan massa yang bersumber dari literatur tentang Madura. Semoga buku ini membantu dosen dan mahasiswa memakai aplikasi secara kritis.',
-    'Tanean Lanjeng Depth Calculation continues the Javanese House Depth Calculation app. Where the Javanese app reads spatial depth inside a single house, this app reads a <i>group of buildings</i> around a shared yard, and adds a mass-arrangement pattern test drawn from the literature on Madura. I hope this book helps lecturers and students use the app critically.'))
+P(T('Tanean lanjhang adalah salah satu pola permukiman Nusantara yang paling jelas memperlihatkan hubungan antara susunan massa bangunan, kekerabatan, dan keyakinan. Bagi mahasiswa arsitektur, pola ini adalah bahan belajar yang kaya: dari denah yang sederhana, kita dapat membaca urutan generasi, pembagian ruang laki-laki dan perempuan, arah kiblat, serta cara sebuah keluarga besar mengatur siapa boleh masuk sampai sejauh mana.',
+    'Tanean lanjhang is one of the Indonesian settlement patterns that most clearly shows the link between building arrangement, kinship and belief. For architecture students it is rich material: from a simple plan we can read the order of generations, the division of men\'s and women\'s space, the qibla direction, and how an extended family controls how far visitors may enter.'))
+P(T('Aplikasi Tanean Lanjhang Depth Calculation melanjutkan aplikasi Javanese House Depth Calculation. Jika aplikasi rumah Jawa membaca kedalaman ruang di dalam satu rumah, aplikasi ini membaca <i>kelompok massa</i> di sekitar satu halaman bersama, dan menambahkan uji pola tatanan massa yang bersumber dari literatur tentang Madura. Semoga buku ini membantu dosen dan mahasiswa memakai aplikasi secara kritis.',
+    'Tanean Lanjhang Depth Calculation continues the Javanese House Depth Calculation app. Where the Javanese app reads spatial depth inside a single house, this app reads a <i>group of buildings</i> around a shared yard, and adds a mass-arrangement pattern test drawn from the literature on Madura. I hope this book helps lecturers and students use the app critically.'))
 P(T('Malang, Desember 2026<br/><b>Pindo Tutuko</b>', 'Malang, December 2026<br/><b>Pindo Tutuko</b>'))
 
 # ---------------- Daftar isi ----------------
@@ -154,11 +154,11 @@ toc = TableOfContents(); toc.levelStyles = [st['toc1'], st['toc2']]; S.append(to
 # ---------------- Bab 1 ----------------
 P(T('1. Pendahuluan', '1. Introduction'), 'h1')
 P(T('1.1 Tujuan aplikasi', '1.1 Purpose of the app'), 'h2')
-P(T('Aplikasi ini dirancang untuk tiga keperluan: (1) <b>belajar</b> konsep tanean lanjeng dan sintaksis ruang secara interaktif; (2) <b>menganalisis</b> denah tanean hasil survei dengan ukuran kuantitatif yang dapat dibandingkan; dan (3) <b>merancang</b> skenario perubahan, misalnya penambahan rumah anak, pemindahan dapur, atau pembukaan akses baru, lalu melihat dampaknya terhadap kedalaman dan integrasi ruang.',
-    'The app serves three needs: (1) <b>learning</b> the tanean lanjeng concept and space syntax interactively; (2) <b>analysing</b> surveyed tanean plans with comparable quantitative measures; and (3) <b>designing</b> change scenarios, such as adding a child\'s house, moving a kitchen or opening a new access, and seeing their effect on depth and integration.'))
+P(T('Aplikasi ini dirancang untuk tiga keperluan: (1) <b>belajar</b> konsep tanean lanjhang dan sintaksis ruang secara interaktif; (2) <b>menganalisis</b> denah tanean hasil survei dengan ukuran kuantitatif yang dapat dibandingkan; dan (3) <b>merancang</b> skenario perubahan, misalnya penambahan rumah anak, pemindahan dapur, atau pembukaan akses baru, lalu melihat dampaknya terhadap kedalaman dan integrasi ruang.',
+    'The app serves three needs: (1) <b>learning</b> the tanean lanjhang concept and space syntax interactively; (2) <b>analysing</b> surveyed tanean plans with comparable quantitative measures; and (3) <b>designing</b> change scenarios, such as adding a child\'s house, moving a kitchen or opening a new access, and seeing their effect on depth and integration.'))
 P(T('1.2 Capaian pembelajaran', '1.2 Learning outcomes'), 'h2')
 P(T('Setelah memakai aplikasi dan buku ini, mahasiswa diharapkan mampu:', 'After using the app and this book, students should be able to:'))
-B([T('menjelaskan unsur dan kaidah tatanan massa tanean lanjeng berdasarkan literatur;', 'explain the elements and arrangement rules of tanean lanjeng from the literature;'),
+B([T('menjelaskan unsur dan kaidah tatanan massa tanean lanjhang berdasarkan literatur;', 'explain the elements and arrangement rules of tanean lanjhang from the literature;'),
    T('menyusun graf akses (access graph) dari denah dan menghitung depth, mean depth, RA, RRA, integrasi, dan control value;', 'build an access graph from a plan and compute depth, mean depth, RA, RRA, integration and control value;'),
    T('menafsirkan hasil kuantitatif dalam kaitannya dengan kekerabatan, gender, dan kesakralan ruang;', 'interpret the quantitative results in relation to kinship, gender and sacred space;'),
    T('membandingkan beberapa kasus tanean dan merumuskan pertanyaan penelitian.', 'compare several tanean cases and formulate research questions.')])
@@ -167,10 +167,10 @@ P(T('Mahasiswa S1 dan S2 arsitektur, perencanaan wilayah dan kota, serta penelit
     'Undergraduate and graduate students of architecture and urban/regional planning, and settlement researchers. The app fits courses such as Indonesian Vernacular Architecture, Settlements, Architectural Theory, Research Methods and context-based design studios.'))
 
 # ---------------- Bab 2 ----------------
-P(T('2. Tanean Lanjeng dalam Literatur', '2. Tanean Lanjeng in the Literature'), 'h1')
+P(T('2. Tanean Lanjhang dalam Literatur', '2. Tanean Lanjhang in the Literature'), 'h1')
 P(T('2.1 Pengertian dan unsur', '2.1 Definition and elements'), 'h2')
-P(T('<i>Tanean</i> berarti halaman dan <i>lanjeng/lanjang</i> berarti panjang. Istilah ini ditulis dengan banyak ejaan, antara lain tanean lanjang, taneyan lanjhang, dan tanian lanjang (Sattar, 2017; Setiani dkk., 2022). Sattar (2017), berdasarkan penuturan warga Pamekasan, menjelaskannya sebagai halaman yang memanjang dari barat ke timur dengan beberapa rumah di sekelilingnya.',
-    '<i>Tanean</i> means yard and <i>lanjeng/lanjang</i> means long. The term appears in many spellings, including tanean lanjang, taneyan lanjhang and tanian lanjang (Sattar, 2017; Setiani et al., 2022). Drawing on residents of Pamekasan, Sattar (2017) describes it as a yard that stretches from west to east with several houses around it.'))
+P(T('<i>Tanean</i> berarti halaman dan <i>lanjhang/lanjang</i> berarti panjang. Istilah ini ditulis dengan banyak ejaan, antara lain tanean lanjeng, tanean lanjang, taneyan lanjhang, dan tanian lanjang (Sattar, 2017; Setiani dkk., 2022). Sattar (2017), berdasarkan penuturan warga Pamekasan, menjelaskannya sebagai halaman yang memanjang dari barat ke timur dengan beberapa rumah di sekelilingnya.',
+    '<i>Tanean</i> means yard and <i>lanjhang/lanjang</i> means long. The term appears in many spellings, including tanean lanjeng, tanean lanjang, taneyan lanjhang and tanian lanjang (Sattar, 2017; Setiani et al., 2022). Drawing on residents of Pamekasan, Sattar (2017) describes it as a yard that stretches from west to east with several houses around it.'))
 P(T('Tulistyantoro (2005) memandang permukiman tradisional Madura sebagai kumpulan rumah keluarga yang terikat kekerabatan, terletak dekat lahan garapan dan sumber air. Maningtyas dan Gunawan (2017) mencatat bahwa setiap taneyan lanjhang sekurang-kurangnya terdiri atas <i>langghar</i>, <i>roma</i> (rumah), <i>dapor</i>, <i>kandhang</i>, <i>taneyan</i>, dan pagar hidup, yang diletakkan menurut arah timur–barat dan utara–selatan.',
     'Tulistyantoro (2005) sees the traditional Madurese settlement as a group of family houses bound by kinship, located near farmland and water sources. Maningtyas and Gunawan (2017) record that every taneyan lanjhang has at least a <i>langghar</i>, <i>roma</i> (house), <i>dapor</i> (kitchen), <i>kandhang</i> (stable), <i>taneyan</i> and living fences, placed along east–west and north–south directions.'))
 P(T('2.2 Kaidah tatanan massa', '2.2 Mass-arrangement rules'), 'h2')
@@ -184,12 +184,12 @@ table([[T('Kaidah', 'Rule'), T('Uraian', 'Description'), T('Sumber', 'Source')],
        [T('Dapur & kandang di selatan', 'Kitchen & stable south'), T('Dapur di selatan berhadapan dengan rumah, kandang di sampingnya. Letaknya tidak baku; dapur dapat menempel rumah.', 'The kitchen is south, facing the houses, with the stable beside it. Positions are not fixed; the kitchen may adjoin a house.'), 'Hasan (2008); Tulistyantoro (2005)'],
        [T('Tanean sebagai pengikat', 'Tanean as the binding space'), T('Ruang terbuka bersama paling terintegrasi dan menopang interaksi sosial.', 'The shared open space is the most integrated and supports social interaction.'), 'Santoso & Setyabudi (2025)']],
       [3.6, 8.4, 4.2])
-P(T('Tabel 2.1 Kaidah tatanan massa tanean lanjeng yang diuji aplikasi.', 'Table 2.1 Tanean lanjeng arrangement rules tested by the app.'), 'cap')
+P(T('Tabel 2.1 Kaidah tatanan massa tanean lanjhang yang diuji aplikasi.', 'Table 2.1 Tanean lanjhang arrangement rules tested by the app.'), 'cap')
 P(T('2.3 Makna, kesakralan, dan teritori gender', '2.3 Meaning, sacredness and gendered territory'), 'h2')
 P(T('Tulistyantoro (2005) membaca ruang tanean melalui makna: rumah adalah ruang perempuan yang gelap dan tertutup, hanya terbuka ke depan, dengan serambi untuk menerima tamu perempuan; langgar adalah ruang laki-laki untuk bekerja, beribadah, menerima tamu, dan mengawasi rumah tangga. Tamu laki-laki masuk melalui jalan masuk tanean dan tidak menunggu di dalam bila tidak ada laki-laki di rumah.',
     'Tulistyantoro (2005) reads tanean space through meaning: the house is women\'s space, dark and enclosed, open only at the front, with a porch for receiving female guests; the langgar is men\'s space for work, worship, receiving guests and overseeing the household. Male guests enter through the tanean entrance and do not wait inside when no men are home.'))
-P(T('Heng dan Kusuma (2013) menegaskan langgar sebagai ruang sakral dan pusat kegiatan laki-laki, tempat nilai agama diwariskan kepada generasi muda, sekaligus tempat beristirahat, menerima tamu, dan menyimpan hasil panen; langgar dibangun berpanggung. Humaidi (2020), dengan pendekatan strukturalisme Lévi-Strauss, menafsirkan tanean lanjeng sebagai struktur permukaan dari struktur kognitif orang Madura yang mencerminkan pandangan dunianya.',
-    'Heng and Kusuma (2013) describe the langgar as sacred space and the centre of men\'s activity, where religious values pass to the young, and also a place to rest, receive guests and store harvests; it is raised on stilts. Using Lévi-Strauss\'s structuralism, Humaidi (2020) interprets tanean lanjeng as the surface structure of the Madurese cognitive structure that reflects their worldview.'))
+P(T('Heng dan Kusuma (2013) menegaskan langgar sebagai ruang sakral dan pusat kegiatan laki-laki, tempat nilai agama diwariskan kepada generasi muda, sekaligus tempat beristirahat, menerima tamu, dan menyimpan hasil panen; langgar dibangun berpanggung. Humaidi (2020), dengan pendekatan strukturalisme Lévi-Strauss, menafsirkan tanean lanjhang sebagai struktur permukaan dari struktur kognitif orang Madura yang mencerminkan pandangan dunianya.',
+    'Heng and Kusuma (2013) describe the langgar as sacred space and the centre of men\'s activity, where religious values pass to the young, and also a place to rest, receive guests and store harvests; it is raised on stilts. Using Lévi-Strauss\'s structuralism, Humaidi (2020) interprets tanean lanjhang as the surface structure of the Madurese cognitive structure that reflects their worldview.'))
 P(T('Bagi analisis graf akses, makna-makna ini memberi hipotesis yang dapat diuji: ruang laki-laki dan tamu (langgar) seharusnya <i>dangkal</i> dari luar, sedangkan ruang perempuan (roma) lebih <i>dalam</i> dan terlindung di balik tanean dan amper.',
     'For access-graph analysis, these meanings yield testable hypotheses: men\'s and guest space (langgar) should be <i>shallow</i> from outside, while women\'s space (roma) should be <i>deeper</i>, shielded behind the tanean and porch.'))
 P(T('2.4 Keragaman dan perubahan', '2.4 Diversity and change'), 'h2')
@@ -298,7 +298,7 @@ for r in d['rows']:
 table(rows, [4.6, 1.4, 1.2, 1.6, 1.6, 1.6, 2.2, 1.6])
 P(T('Tabel 6.1 Hasil templat keluarga inti (k = 8, D<sub>8</sub> = %.4f). Angka sama dengan keluaran aplikasi.' % d['D'], 'Table 6.1 Results for the nuclear-family template (k = 8, D<sub>8</sub> = %.4f). Values match the app output.' % d['D']), 'cap')
 d = D['klasik']
-P(T('6.2 Tanean lanjeng klasik', '6.2 Classic tanean lanjeng'), 'h2')
+P(T('6.2 Tanean lanjhang klasik', '6.2 Classic tanean lanjhang'), 'h2')
 P(T('Templat klasik memiliki 16 ruang (k = %d termasuk Luar), %d garis, dan tanpa cincin; D<sub>17</sub> = %.4f. Depth maksimum %d dan rerata depth ruang %.2f.' % (d['k'], d['E'], d['D'], d['max'], d['mean']),
     'The classic template has 16 spaces (k = %d including Outside), %d lines and no rings; D<sub>17</sub> = %.4f. Maximum depth is %d and mean room depth %.2f.' % (d['k'], d['E'], d['D'], d['max'], d['mean'])))
 rows = [[T('Ruang', 'Space'), 'Depth', 'TD', 'MD', 'RRA', T('Integrasi', 'Integration'), 'CV']]
@@ -345,11 +345,11 @@ B([T('Graf akses hanya seakurat data akses yang dimasukkan. Bukaan informal (cel
 # ---------------- Cara mengutip ----------------
 P(T('Cara Mengutip', 'How to Cite'), 'h1')
 url = 'https://pindotutuko.id/wp-content/themes/pindotutuko/assets/apps/tanean-lanjeng/'
-P('<b>APA 7</b>', 'h3'); P('Tutuko, P. (2026). <i>Tanean Lanjeng Depth Calculation</i> (' + T('Versi', 'Version') + ' ' + VER + ') [' + T('Aplikasi web', 'Web application') + ']. pindotutuko.id. ' + url, 'ref')
-P('<b>IEEE</b>', 'h3'); P('[1] P. Tutuko, "Tanean Lanjeng Depth Calculation," ver. ' + VER + ', pindotutuko.id, 2026. [Online]. Available: ' + url, 'ref')
-P('<b>Harvard</b>', 'h3'); P('Tutuko, P. (2026) <i>Tanean Lanjeng Depth Calculation</i>, ' + T('versi', 'version') + ' ' + VER + '. ' + T('Tersedia di', 'Available at') + ': ' + url, 'ref')
-P('<b>BibTeX</b>', 'h3'); P('@software{tutuko2026tanean,<br/>&nbsp;&nbsp;author = {Tutuko, Pindo},<br/>&nbsp;&nbsp;title = {Tanean Lanjeng Depth Calculation},<br/>&nbsp;&nbsp;version = {' + VER + '}, year = {2026},<br/>&nbsp;&nbsp;url = {' + url + '}<br/>}', 'mono')
-P(T('Saat memakai hasil analisis, kutip juga Hillier dan Hanson (1984) untuk rumus sintaksis ruang, serta sumber tanean lanjeng yang relevan.', 'When using analysis results, also cite Hillier and Hanson (1984) for the space syntax formulas and the relevant tanean lanjeng sources.'))
+P('<b>APA 7</b>', 'h3'); P('Tutuko, P. (2026). <i>Tanean Lanjhang Depth Calculation</i> (' + T('Versi', 'Version') + ' ' + VER + ') [' + T('Aplikasi web', 'Web application') + ']. pindotutuko.id. ' + url, 'ref')
+P('<b>IEEE</b>', 'h3'); P('[1] P. Tutuko, "Tanean Lanjhang Depth Calculation," ver. ' + VER + ', pindotutuko.id, 2026. [Online]. Available: ' + url, 'ref')
+P('<b>Harvard</b>', 'h3'); P('Tutuko, P. (2026) <i>Tanean Lanjhang Depth Calculation</i>, ' + T('versi', 'version') + ' ' + VER + '. ' + T('Tersedia di', 'Available at') + ': ' + url, 'ref')
+P('<b>BibTeX</b>', 'h3'); P('@software{tutuko2026taneanlanjhang,<br/>&nbsp;&nbsp;author = {Tutuko, Pindo},<br/>&nbsp;&nbsp;title = {Tanean Lanjhang Depth Calculation},<br/>&nbsp;&nbsp;version = {' + VER + '}, year = {2026},<br/>&nbsp;&nbsp;url = {' + url + '}<br/>}', 'mono')
+P(T('Saat memakai hasil analisis, kutip juga Hillier dan Hanson (1984) untuk rumus sintaksis ruang, serta sumber tanean lanjhang yang relevan.', 'When using analysis results, also cite Hillier and Hanson (1984) for the space syntax formulas and the relevant tanean lanjhang sources.'))
 
 # ---------------- Daftar pustaka ----------------
 P(T('Daftar Pustaka', 'References'), 'h1')
@@ -377,7 +377,7 @@ P(T('Catatan: tahun terbit artikel Safeyah dkk. tidak tercantum pada halaman yan
 # ---------------- Lampiran ----------------
 P(T('Lampiran A. Glosarium', 'Appendix A. Glossary'), 'h1')
 table([[T('Istilah', 'Term'), T('Arti', 'Meaning')],
-       ['Tanean / taneyan / tanian', T('Halaman bersama; tanean lanjeng = halaman panjang.', 'Shared yard; tanean lanjeng = long yard.')],
+       ['Tanean / taneyan / tanian', T('Halaman bersama; tanean lanjhang = halaman panjang.', 'Shared yard; tanean lanjhang = long yard.')],
        ['Langgar / langghar / kobhung / kobung', T('Bangunan ibadah keluarga di ujung barat; di Pamekasan disebut pula kobung (Hasan, 2008).', 'Family prayer building at the west end; also called kobung in Pamekasan (Hasan, 2008).')],
        ['Roma', T('Rumah tinggal (Maningtyas &amp; Gunawan, 2017).', 'Dwelling (Maningtyas &amp; Gunawan, 2017).')],
        ['Tonghuh / tongghuh', T('Rumah induk keluarga, di barat (Tulistyantoro, 2005; Sattar, 2017).', 'The family\'s parent house, in the west (Tulistyantoro, 2005; Sattar, 2017).')],
@@ -388,8 +388,10 @@ table([[T('Istilah', 'Term'), T('Arti', 'Meaning')],
       [5.2, 11.0])
 P(T('Lampiran B. Riwayat Versi', 'Appendix B. Version History'), 'h1')
 table([[T('Versi', 'Version'), T('Tanggal', 'Date'), T('Perubahan', 'Changes')],
+       ['1.0.1', T('8 Desember 2026', '8 December 2026'), T('Nama aplikasi menjadi Tanean Lanjhang Depth Calculation; ejaan istilah diseragamkan menjadi "tanean lanjhang".', 'App renamed Tanean Lanjhang Depth Calculation; the term is spelled "tanean lanjhang" throughout.')],
        ['1.0', T('8 Desember 2026', '8 December 2026'), T('Rilis pertama: denah 2D, graf akses dan justified graph, tabel sintaksis ruang, uji pola tatanan massa (8 indikator), model 3D dan tampak, tiga templat, materi Belajar, cara mengutip, buku panduan akademik Indonesia dan Inggris.', 'First release: 2D plan, access graph and justified graph, space syntax table, mass-arrangement pattern test (8 indicators), 3D model and elevations, three templates, Learn material, citation guide, academic guidebook in Indonesian and English.')]],
       [1.6, 3.2, 11.4])
+P('', 'body')
 P(T('Dibuat oleh Pindo Tutuko', 'Created by Pindo Tutuko'), 'cap')
 
 doc.multiBuild(S)

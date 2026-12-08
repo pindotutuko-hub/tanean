@@ -1,4 +1,4 @@
-/* Tanean Lanjeng Depth Calculation — penampil 3D & tampak (canvas, tanpa pustaka luar)
+/* Tanean Lanjhang Depth Calculation — penampil 3D & tampak (canvas, tanpa pustaka luar)
  * Model dibangkitkan dari denah: massa diekstrusi, atap pelana sepanjang sisi panjang,
  * langgar & lumbung berpanggung, tanean & lorong sebagai bidang tanah.
  * Dibuat oleh Pindo Tutuko

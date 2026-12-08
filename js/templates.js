@@ -1,4 +1,4 @@
-/* Tanean Lanjeng Depth Calculation — fungsi ruang & templat
+/* Tanean Lanjhang Depth Calculation — fungsi ruang & templat
  * Dibuat oleh Pindo Tutuko
  * Koordinat dalam meter; sumbu x ke kanan, y ke bawah; utara default = atas.
  */
@@ -43,7 +43,7 @@
     rooms.push(R('k2', 'Kandhang 2', 'kandang', 28.5, 16.5, 5.5, 4.5, { hadap: 'U' }));
     rooms.push(R('s', 'Sumur', 'sumur', 36, 16.5, 3, 3));
     ['d1', 'k1', 'd2', 'k2', 's'].forEach(function (id) { links.push(['t', id]); });
-    return { name: 'Tanean lanjeng klasik (4 rumah, satu deret)', north: 0, rooms: rooms, links: links };
+    return { name: 'Tanean lanjhang klasik (4 rumah, satu deret)', north: 0, rooms: rooms, links: links };
   }
 
   function berhadapan() {
@@ -69,7 +69,7 @@
     rooms.push(R('d1', 'Dapor bersama', 'dapur', 24, 16, 5, 4.5, { hadap: 'U' }));
     rooms.push(R('k1', 'Kandhang', 'kandang', 29.5, 16, 4.5, 4.5, { hadap: 'U' }));
     links.push(['t', 'd1'], ['t', 'k1']);
-    return { name: 'Tanean lanjeng berhadapan (lahan sempit)', north: 0, rooms: rooms, links: links };
+    return { name: 'Tanean lanjhang berhadapan (lahan sempit)', north: 0, rooms: rooms, links: links };
   }
 
   function inti() {
@@ -89,7 +89,7 @@
   function kosong() { return { name: 'Proyek kosong', north: 0, rooms: [], links: [] }; }
 
   var TEMPLATES = {
-    klasik: { label: 'Tanean lanjeng klasik (4 rumah, satu deret)', desc: 'Langgar di ujung barat, deret rumah di utara menghadap selatan berurutan tua→muda dari barat ke timur, dapur & kandang di selatan, lorong masuk di timur.', make: klasik },
+    klasik: { label: 'Tanean lanjhang klasik (4 rumah, satu deret)', desc: 'Langgar di ujung barat, deret rumah di utara menghadap selatan berurutan tua→muda dari barat ke timur, dapur & kandang di selatan, lorong masuk di timur.', make: klasik },
     berhadapan: { label: 'Tanean berhadapan (lahan sempit)', desc: 'Variasi ketika lahan terbatas: deret rumah utara dan selatan saling berhadapan; langgar tetap di barat.', make: berhadapan },
     inti: { label: 'Tanean keluarga inti (awal)', desc: 'Tahap awal: satu rumah tonghuh, langgar, dapur, dan kandang. Tambahkan rumah anak di timur untuk melihat tanean "memanjang".', make: inti },
     kosong: { label: 'Proyek kosong', desc: 'Mulai dari nol, misalnya untuk menjiplak denah hasil survei.', make: kosong }

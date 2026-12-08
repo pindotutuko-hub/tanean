@@ -1,4 +1,4 @@
-/* Tanean Lanjeng Depth Calculation — antarmuka utama
+/* Tanean Lanjhang Depth Calculation — antarmuka utama
  * Dibuat oleh Pindo Tutuko
  */
 (function () {
@@ -7,7 +7,7 @@
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var NS = 'http://www.w3.org/2000/svg';
-  var VERSION = '1.0';
+  var VERSION = '1.0.1';
   var STORE = 'tanean-lanjeng-v1';
 
   var S = { name: '', address: '', north: 0, rooms: [], links: [], underlay: null };
@@ -306,14 +306,14 @@
     rowsData().forEach(function (o) { var n = o.n; L.push([o.name, o.fn, o.area == null ? '' : o.area.toFixed(2), o.hadap, o.urutan, n.conn, n.reachable ? n.depth : '', n.td == null ? '' : n.td, f2(n.md, 4), f2(n.ra, 4), f2(n.rra, 4), f2(n.integ, 4), f2(n.cv, 4)]); });
     L.push([]); L.push(['Proyek', S.name]); L.push(['Lokasi', S.address]); L.push(['k', AN.kReach]); L.push(['Dk', f2(AN.D, 5)]); L.push(['Cincin', AN.rings]);
     L.push(['Skor uji pola', (PT.score * 100).toFixed(0) + '%']);
-    L.push(['Dibuat oleh Pindo Tutuko — Tanean Lanjeng Depth Calculation v' + VERSION]);
+    L.push(['Dibuat oleh Pindo Tutuko — Tanean Lanjhang Depth Calculation v' + VERSION]);
     return '﻿' + L.map(function (r) { return r.map(function (v) { v = String(v == null ? '' : v); return /[",;\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\n');
   }
 
   /* ---------- uji pola ---------- */
   function drawTests() {
     var ic = { pass: '✓', fail: '✕', warn: '!', info: 'i' };
-    var h = '<h2 style="margin:4px 0">Uji pola tatanan massa tanean lanjeng</h2><p class="small muted">Setiap indikator diturunkan dari literatur (lihat sumber). Status: ✓ sesuai · ! sebagian/variasi · ✕ tidak sesuai · i data belum lengkap. Arah dibaca terhadap panah utara (' + (S.north || 0) + '°).</p>' +
+    var h = '<h2 style="margin:4px 0">Uji pola tatanan massa tanean lanjhang</h2><p class="small muted">Setiap indikator diturunkan dari literatur (lihat sumber). Status: ✓ sesuai · ! sebagian/variasi · ✕ tidak sesuai · i data belum lengkap. Arah dibaca terhadap panah utara (' + (S.north || 0) + '°).</p>' +
       '<b>Kesesuaian dengan pola umum: ' + Math.round(PT.score * 100) + '%</b><div class="scorebar"><i style="width:' + (PT.score * 100) + '%"></i></div>';
     PT.tests.forEach(function (t) { h += '<div class="test ' + t.status + '"><span class="ic">' + ic[t.status] + '</span><div><b>' + esc(t.title) + '</b><small>' + esc(t.detail) + '</small></div><span class="src">Sumber: ' + esc(t.src) + '</span></div>'; });
     h += '<p class="note small">Skor bukan penilaian mutu permukiman. Permukiman nyata sering berbeda dari pola umum karena lahan, waris, ekonomi, dan perubahan zaman. Gunakan untuk membandingkan kasus dan merumuskan pertanyaan penelitian.</p>';
@@ -394,7 +394,7 @@
     var img = new Image(); img.onload = function () {
       var c = document.createElement('canvas'), k = 2; c.width = w * k; c.height = h * k + 40 * k;
       var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, w * k, h * k);
-      x.fillStyle = '#5d6779'; x.font = (12 * k) + 'px system-ui'; x.fillText((S.name || 'Tanean') + ' · Tanean Lanjeng Depth Calculation v' + VERSION + ' · Dibuat oleh Pindo Tutuko', 12 * k, h * k + 24 * k);
+      x.fillStyle = '#5d6779'; x.font = (12 * k) + 'px system-ui'; x.fillText((S.name || 'Tanean') + ' · Tanean Lanjhang Depth Calculation v' + VERSION + ' · Dibuat oleh Pindo Tutuko', 12 * k, h * k + 24 * k);
       c.toBlob(function (b) { download(name, b); });
     };
     img.src = data;
@@ -407,7 +407,7 @@
 
   /* ---------- Belajar: kuis & sitasi ---------- */
   var QUIZ = [
-    { q: 'Di sisi mana langgar umumnya diletakkan pada tanean lanjeng?', o: ['ujung barat', 'ujung timur', 'tengah sisi utara', 'tengah sisi selatan'], a: 0 },
+    { q: 'Di sisi mana langgar umumnya diletakkan pada tanean lanjhang?', o: ['ujung barat', 'ujung timur', 'tengah sisi utara', 'tengah sisi selatan'], a: 0 },
     { q: 'Arah barat → timur pada deret rumah menunjukkan…', o: ['urutan tua → muda', 'urutan kaya → miskin', 'urutan muda → tua', 'tidak bermakna'], a: 0 },
     { q: 'Pada templat klasik, ruang dengan integrasi tertinggi adalah…', o: ['Tanean', 'Langgar', 'Roma 1', 'Lorong masuk'], a: 0 },
     { q: 'Jika k = 8, berapa nilai D_k (dibulatkan 3 desimal)?', o: ['0.328', '0.250', '0.413', '0.182'], a: 0 },
@@ -425,13 +425,13 @@
     var url = 'https://pindotutuko.id/wp-content/themes/pindotutuko/assets/apps/tanean-lanjeng/', d = new Date();
     var acc = d.getDate() + ' ' + ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'][d.getMonth()] + ' ' + d.getFullYear();
     var c = {
-      'APA 7': 'Tutuko, P. (2026). Tanean Lanjeng Depth Calculation (Versi ' + VERSION + ') [Aplikasi web]. pindotutuko.id. ' + url,
-      'IEEE': '[1] P. Tutuko, "Tanean Lanjeng Depth Calculation," ver. ' + VERSION + ', pindotutuko.id, 2026. [Online]. Available: ' + url + ' (diakses ' + acc + ').',
-      'Harvard': 'Tutuko, P. (2026) Tanean Lanjeng Depth Calculation, versi ' + VERSION + '. Tersedia di: ' + url + ' (Diakses: ' + acc + ').',
-      'BibTeX': '@software{tutuko2026tanean,\n  author  = {Tutuko, Pindo},\n  title   = {Tanean Lanjeng Depth Calculation},\n  version = {' + VERSION + '},\n  year    = {2026},\n  url     = {' + url + '},\n  note    = {Aplikasi web, pindotutuko.id}\n}',
-      'RIS': 'TY  - COMP\nAU  - Tutuko, Pindo\nTI  - Tanean Lanjeng Depth Calculation\nET  - ' + VERSION + '\nPY  - 2026\nPB  - pindotutuko.id\nUR  - ' + url + '\nER  - '
+      'APA 7': 'Tutuko, P. (2026). Tanean Lanjhang Depth Calculation (Versi ' + VERSION + ') [Aplikasi web]. pindotutuko.id. ' + url,
+      'IEEE': '[1] P. Tutuko, "Tanean Lanjhang Depth Calculation," ver. ' + VERSION + ', pindotutuko.id, 2026. [Online]. Available: ' + url + ' (diakses ' + acc + ').',
+      'Harvard': 'Tutuko, P. (2026) Tanean Lanjhang Depth Calculation, versi ' + VERSION + '. Tersedia di: ' + url + ' (Diakses: ' + acc + ').',
+      'BibTeX': '@software{tutuko2026taneanlanjhang,\n  author  = {Tutuko, Pindo},\n  title   = {Tanean Lanjhang Depth Calculation},\n  version = {' + VERSION + '},\n  year    = {2026},\n  url     = {' + url + '},\n  note    = {Aplikasi web, pindotutuko.id}\n}',
+      'RIS': 'TY  - COMP\nAU  - Tutuko, Pindo\nTI  - Tanean Lanjhang Depth Calculation\nET  - ' + VERSION + '\nPY  - 2026\nPB  - pindotutuko.id\nUR  - ' + url + '\nER  - '
     };
-    $('#cite').innerHTML = Object.keys(c).map(function (k) { return '<b>' + k + '</b><pre>' + esc(c[k]) + '</pre>'; }).join('') + '<p class="small muted">Saat memakai hasil analisis, kutip juga Hillier &amp; Hanson (1984) untuk rumus sintaksis ruang dan sumber tanean lanjeng yang relevan.</p>';
+    $('#cite').innerHTML = Object.keys(c).map(function (k) { return '<b>' + k + '</b><pre>' + esc(c[k]) + '</pre>'; }).join('') + '<p class="small muted">Saat memakai hasil analisis, kutip juga Hillier &amp; Hanson (1984) untuk rumus sintaksis ruang dan sumber tanean lanjhang yang relevan.</p>';
   }
 
   /* ---------- inisialisasi ---------- */
@@ -459,7 +459,7 @@
     $('#optLabel').onchange = function (e) { v3.opt.labels = e.target.checked; v3.draw(); };
     $('#optWall').oninput = function (e) { v3.opt.wallH = +e.target.value; v3.draw(); };
     $('#optColor').onchange = function (e) { v3.opt.colorOf = e.target.checked ? function (r) { var n = AN.nodes[r.id]; return n && n.reachable ? depthColor(n.depth) : '#cfd4dc'; } : null; v3.draw(); };
-    $('#saveJSON').onclick = function () { download(fileBase() + '.json', JSON.stringify({ app: 'Tanean Lanjeng Depth Calculation', version: VERSION, author: 'Dibuat oleh Pindo Tutuko', name: S.name, address: S.address, north: S.north, rooms: S.rooms, links: S.links }, null, 2), 'application/json'); };
+    $('#saveJSON').onclick = function () { download(fileBase() + '.json', JSON.stringify({ app: 'Tanean Lanjhang Depth Calculation', version: VERSION, author: 'Dibuat oleh Pindo Tutuko', name: S.name, address: S.address, north: S.north, rooms: S.rooms, links: S.links }, null, 2), 'application/json'); };
     $('#saveCSV').onclick = function () { download(fileBase() + '-analisis.csv', csv(), 'text/csv'); };
     $('#savePNG').onclick = savePng;
     $('#printBtn').onclick = function () { setTab('table'); setTimeout(function () { window.print(); }, 200); };
