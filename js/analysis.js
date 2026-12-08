@@ -85,7 +85,7 @@
     return { east: dx * ex + dy * ey, north: dx * nx + dy * ny };
   }
   function centre(r) { return { x: r.x + r.w / 2, y: r.y + r.h / 2 }; }
-  var MASS = { rumah: 1, amper: 1, langgar: 1, dapur: 1, kandang: 1, sumur: 1, kmluar: 1, lumbung: 1, lainnya: 1 };
+  var MASS = { rumah: 1, amper: 1, langgar: 1, dapur: 1, kandang: 1, sumur: 1, kmluar: 1, bale: 1, lumbung: 1, lainnya: 1 };
 
   function patternTests(state) {
     var rooms = state.rooms || [], N = state.north || 0;

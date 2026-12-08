@@ -15,6 +15,7 @@
     kandang: { label: 'Kandang (kandhang)',                color: '#8a6d2f', h: 2.4 },
     sumur:   { label: 'Penampung air / sumur',             color: '#2f8fbf', h: 1.2 },
     kmluar:  { label: 'Kamar mandi luar',                  color: '#7ab8d4', h: 2.2 },
+    bale:    { label: 'Bale-bale (panggung duduk)',        color: '#c9a66b', h: 0.6 },
     lumbung: { label: 'Gudang / lumbung',                  color: '#d29a2e', h: 2.4, base: 0.5 },
     lainnya: { label: 'Lainnya',                           color: '#aab3c0', h: 2.6 }
   };

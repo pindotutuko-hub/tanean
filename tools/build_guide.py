@@ -28,7 +28,7 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else 'panduan.pdf'
 D = json.load(open('/home/claude/guide/data.json'))
 IMG = '/home/claude/guide/img/'
 INK = colors.HexColor('#172033'); ACC = colors.HexColor('#9b4b33'); MUT = colors.HexColor('#5d6779')
-VER = '1.4.1'
+VER = '1.5'
 
 import re as _re
 def FX(t):
@@ -199,7 +199,20 @@ P(T('Pola umum tidak selalu ditemukan utuh. Pada kampung batik Tanjung Bumi (Ban
     'The general pattern is not always found intact. In the batik village of Tanjung Bumi (Bangkalan), Safeyah et al. (2018) report that changing social paradigms have not much altered the tanean pattern, although the parent house there is recorded at the east end. In Madurese migrant settlements in Malang, spatial configuration adapts to topography and limited land while keeping ethnic identity (Asikin et al., 2020). Observing 200 tanean in four regencies, Setiani et al. (2022) show the shared yard\'s role as a shared home garden supporting livelihoods.'))
 P(T('Karena itu, aplikasi memberi status <b>variasi</b> (!) — bukan salah — pada beberapa indikator, dan pengguna dianjurkan mencatat alasan lapangan setiap penyimpangan.',
     'The app therefore gives a <b>variation</b> (!) status — not an error — on several indicators, and users should record the field reason for each deviation.'), 'note')
-P(T('2.5 Kajian sintaksis ruang terdahulu', '2.5 Earlier space syntax studies'), 'h2')
+P(T('2.5 Data lapangan Sampang (2002)', '2.5 Field data from Sampang (2002)'), 'h2')
+P(T('Survei Tutuko dan Harsono (2002) di dua kompleks Tanean Lanjhang di Kabupaten Sampang mencatat rumah berderet dari barat ke timur dan menghadap selatan menurut urutan kelahiran anak perempuan, sehingga jumlah rumah sesuai jumlah anak perempuan ditambah rumah induk. Pola menetapnya uksorilokal–matrilokal: anak perempuan yang menikah tetap tinggal di pekarangan orang tua, anak laki-laki pindah ke pekarangan istri. Langgar di ujung barat menjadi tempat menerima semua tamu laki-laki; menerima tamu laki-laki bukan kerabat di ruang tamu dianggap <i>parseko</i>. Emperan (teras depan bertiang kayu) berfungsi sebagai ruang tamu, dan bale-bale berada di depan rumah induk atau langgar. Kompleks dipagari rumpun bambu dengan gerbang masuk di sisi selatan.',
+    'Tutuko and Harsono (2002) surveyed two Tanean Lanjhang compounds in Sampang Regency. Houses line up west to east facing south in the birth order of daughters, so the number of houses equals the number of daughters plus the parents\' house. Residence is uxori-matrilocal: married daughters stay in the parental yard and married sons move to their wife\'s yard. The langgar at the west end receives all male guests; receiving a non-kin male guest in the house is <i>parseko</i> (ethically very risky). The emperan (timber-columned front porch) serves as the guest room, and a bale-bale platform sits in front of the parents\' house or the langgar. Compounds are fenced with bamboo clumps and entered from the south.'))
+table([[T('Aspek', 'Aspect'), T('Cluster 1 — Ragung, Torjun', 'Cluster 1 — Ragung, Torjun'), T('Cluster 2 — Gumedeng, Jrengik', 'Cluster 2 — Gumedeng, Jrengik')],
+       [T('Luas lahan', 'Site area'), T('47 × 63 langkah (± 2.961 m²)', '47 × 63 paces (± 2,961 m²)'), T('40 × 40 langkah (± 1.600 m²)', '40 × 40 paces (± 1,600 m²)')],
+       [T('Jumlah bangunan', 'Buildings'), T('7 (semula 9; langgar dan lumbung dijual kayunya)', '7 (formerly 9; langgar and granary sold for timber)'), '5'],
+       [T('Rumah induk', 'Parents\' house'), T('16 × 9 m, hadap selatan, akhir 1800-an', '16 × 9 m, faces south, late 1800s'), T('10 × 6 m, hadap selatan, akhir 1800-an', '10 × 6 m, faces south, late 1800s')],
+       ['Tanean', T('47 × 15 langkah (± 705 m²)', '47 × 15 paces (± 705 m²)'), T('15 × 6 langkah (± 90 m²)', '15 × 6 paces (± 90 m²)')],
+       [T('Gerbang', 'Gate'), T('Selatan, dua pohon kenari, ± 1,5 m', 'South, two kenari trees, ± 1.5 m'), T('Selatan, dua pohon, ± 1,5 m', 'South, two trees, ± 1.5 m')],
+       [T('Dapur', 'Kitchen'), T('15 × 4 m, gabung kandang dan gudang', '15 × 4 m, combined with stable and store'), T('15 × 4 m, gabung gudang', '15 × 4 m, combined with store')],
+       [T('Lainnya', 'Other'), T('Rumah menantu 11 × 9 m; bale-bale 8 × 2,5 m', 'Son-in-law house 11 × 9 m; bale-bale 8 × 2.5 m'), T('Langgar 5 × 4 m panggung bambu; kandang 8 × 6 m; teras 10 × 3 m', 'Langgar 5 × 4 m on bamboo stilts; stable 8 × 6 m; terrace 10 × 3 m')]],
+      [3.0, 6.6, 6.6])
+P(T('Tabel 2.2 Data dua kompleks di Sampang (Tutuko &amp; Harsono, 2002).', 'Table 2.2 Data from two compounds in Sampang (Tutuko &amp; Harsono, 2002).'), 'cap')
+P(T('2.6 Kajian sintaksis ruang terdahulu', '2.6 Earlier space syntax studies'), 'h2')
 P(T('Santoso dan Setyabudi (2025) menerapkan space syntax pada Tanean Lanjhang dan menemukan ruang terbuka bersama sebagai bagian paling terintegrasi, sedangkan area privat di sekelilingnya memiliki nilai kontrol tinggi yang mereka kaitkan dengan hierarki keluarga besar. Ramadhani dkk. (2024) membandingkan rumah vernakular dari tiga wilayah, termasuk taneyan lanjhang di Bangkalan, dan melaporkan integrasi tinggi pada area komunal. Hasil aplikasi ini dapat dibandingkan dengan kedua studi tersebut, dengan memperhatikan perbedaan cara mendefinisikan simpul.',
     'Santoso and Setyabudi (2025) applied space syntax to Tanean Lanjhang and found the shared open space to be the most integrated part, while the private areas around it had high control values that they link to extended-family hierarchy. Ramadhani et al. (2024) compared vernacular houses from three regions, including taneyan lanjhang in Bangkalan, and reported high integration in communal areas. Results from this app can be compared with both studies, keeping in mind differences in how nodes are defined.'))
 
@@ -378,6 +391,7 @@ refs = [
  'Santoso, D. K., &amp; Setyabudi, I. (2025). Memetakan budaya dalam analisis ruang: Memahami ruang komunal pada masyarakat Madura dengan space syntax. <i>TRANSFORM, 4</i>(1), 1–9. https://doi.org/10.30872/transform.v4i1.2846',
  'Sattar, A. (2017). Tanian lanjang: Pola tata ruang dan kekerabatan masyarakat Madura. <i>Sabda: Jurnal Kajian Kebudayaan, 10</i>(2), 38–52. https://ejournal.undip.ac.id/index.php/sabda/article/view/13286',
  'Setiani, S., Setiawan, E., &amp; Huang, W.-C. (2022). Taneyan lanjang shared home gardens and sustainable rural livelihoods of ethnic Madurese in Madura Island, Indonesia. <i>Sustainability, 14</i>(10), 5960. https://doi.org/10.3390/su14105960',
+ 'Tutuko, P., &amp; Harsono, H. (2002). <i>Hasil survey pengamatan rumah tradisional Madura – Sampang: Desa Ragung, Kecamatan Torjun dan Kampung Gumedeng, Desa Bancelok, Kecamatan Jrengik</i> [Laporan tugas mata kuliah Arsitektur Nusantara, dosen Prof. Ir. Johan Silas]. Program Pascasarjana Jurusan Teknik Arsitektur, Institut Teknologi Sepuluh Nopember. https://docs.google.com/document/d/1830A69E9CKnp7Ld497yACnUK1Cx9UuXo/edit',
  'Tulistyantoro, L. (2005). Makna ruang pada tanean lanjang di Madura. <i>Dimensi Interior, 3</i>(2), 137–152.',
 ]
 for r in refs: P(r, 'ref')
@@ -406,6 +420,7 @@ table([[T('Istilah', 'Term'), T('Arti', 'Meaning')],
       [5.2, 11.0])
 P(T('Lampiran B. Riwayat Versi', 'Appendix B. Version History'), 'h1')
 table([[T('Versi', 'Version'), T('Tanggal', 'Date'), T('Perubahan', 'Changes')],
+       ['1.5', T('8 Desember 2026', '8 December 2026'), T('Rujukan dan data lapangan Sampang (Tutuko & Harsono, 2002); istilah baru: emperan, bale-bale, uksorilokal–matrilokal, parseko, taretan; fungsi bale-bale.', 'Sampang field reference and data (Tutuko & Harsono, 2002); new terms: emperan, bale-bale, uxori-matrilocal, parseko, taretan; bale-bale function.')],
        ['1.4.1', T('8 Desember 2026', '8 December 2026'), T('Panduan diperbarui: gaya gambar dan warna (4.6), ekspor dan balon istilah (4.5), Lampiran C daftar istilah dan rujukan; tab Belajar ditambah bagian Fitur aplikasi.', 'Guide updated: drawing style and colours (4.6), export and term balloons (4.5), Appendix C list of terms and references; Learn tab gains an App features section.')],
        ['1.4', T('8 Desember 2026', '8 December 2026'), T('Ekspor laporan Word, Excel, PDF; simpan Ctrl+S; balon penjelasan istilah dengan rujukan yang dapat diklik.', 'Word, Excel and PDF report export; Ctrl+S save; term balloons with clickable references.')],
        ['1.3', T('8 Desember 2026', '8 December 2026'), T('Denah bergaya gambar arsitektur: dinding tebal, pintu dengan busur ayun, teras bertiang, tanean berpola paving; gaya diagram tetap tersedia.', 'Architectural plan style: thick walls, doors with swing arcs, columned terraces, paved tanean; the diagram style remains available.')],
@@ -420,7 +435,7 @@ P(T('Lampiran C. Istilah dan Rujukan pada Balon Penjelasan', 'Appendix C. Terms 
 P(T('Daftar berikut sama dengan isi balon yang muncul saat istilah bergaris titik diklik di aplikasi. Tautan rujukan di aplikasi mengarah ke laman DOI atau jurnal yang tercantum di Daftar Pustaka.',
     'The list below matches the balloons that open when a dotted-underlined term is clicked in the app. The balloon text in the app is in Indonesian; reference links point to the DOI or journal pages listed in the References.'))
 _G = json.load(open('/home/claude/guide/terms.json'))
-_short = {'hillier': 'Hillier & Hanson (1984)', 'tulis': 'Tulistyantoro (2005)', 'sattar': 'Sattar (2017)', 'heng': 'Heng & Kusuma (2013)', 'hasan': 'Hasan (2008)', 'humaidi': 'Humaidi (2020)', 'maning': 'Maningtyas & Gunawan (2017)', 'setiani': 'Setiani dkk. (2022)', 'santoso': 'Santoso & Setyabudi (2025)', 'ramadhani': 'Ramadhani dkk. (2024)', 'asikin': 'Asikin dkk. (2020)', 'safeyah': 'Safeyah dkk. (2018)'}
+_short = {'hillier': 'Hillier & Hanson (1984)', 'tulis': 'Tulistyantoro (2005)', 'sattar': 'Sattar (2017)', 'heng': 'Heng & Kusuma (2013)', 'hasan': 'Hasan (2008)', 'humaidi': 'Humaidi (2020)', 'maning': 'Maningtyas & Gunawan (2017)', 'setiani': 'Setiani dkk. (2022)', 'santoso': 'Santoso & Setyabudi (2025)', 'ramadhani': 'Ramadhani dkk. (2024)', 'asikin': 'Asikin dkk. (2020)', 'safeyah': 'Safeyah dkk. (2018)', 'tutuko02': 'Tutuko & Harsono (2002)'}
 _rows = [[T('Istilah', 'Term'), T('Penjelasan', 'Explanation (as shown in the app, Indonesian)'), T('Rujukan', 'References')]]
 for _t in _G['terms']:
     _rows.append([_t['t'], _t['d'], '; '.join(_short[k] for k in _t['r']) or T('— (catatan peneliti)', '— (researcher note)')])
