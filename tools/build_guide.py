@@ -28,7 +28,7 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else 'panduan.pdf'
 D = json.load(open('/home/claude/guide/data.json'))
 IMG = '/home/claude/guide/img/'
 INK = colors.HexColor('#172033'); ACC = colors.HexColor('#9b4b33'); MUT = colors.HexColor('#5d6779')
-VER = '1.2'
+VER = '1.3'
 
 import re as _re
 def FX(t):
@@ -237,7 +237,7 @@ P(T('4. Mengoperasikan Aplikasi', '4. Using the App'), 'h1')
 P(T('4.1 Antarmuka', '4.1 Interface'), 'h2')
 P(T('Layar terdiri atas tiga kolom: panel kiri (proyek, templat, arah utara, langkah kerja, statistik, tafsiran otomatis, legenda), area kerja tengah dengan tujuh tab, dan panel kanan untuk ruang terpilih. Tab yang tersedia: Denah 2D, 3D &amp; Tampak, Justified graph, Tabel analisis, Uji pola, Belajar, dan Riwayat versi.',
     'The screen has three columns: the left panel (project, template, north direction, workflow, statistics, automatic interpretation, legend), the central work area with seven tabs, and the right panel for the selected space. Tabs: 2D Plan, 3D &amp; Elevations, Justified graph, Analysis table, Pattern test, Learn and Version history.'))
-fig(IMG + 'plan.png', 15.5, T('Gambar 4.1 Tab Denah 2D pada templat klasik, warna menurut kedalaman dari luar.', 'Figure 4.1 The 2D Plan tab with the classic template, coloured by depth from outside.'))
+fig(IMG + 'plan.png', 15.5, T('Gambar 4.1 Tab Denah 2D pada templat klasik dengan gaya denah (dinding, pintu, teras bertiang); arsiran menurut kedalaman dari luar. Tombol "Gaya" mengganti ke tampilan diagram.', 'Figure 4.1 The 2D Plan tab with the classic template in plan style (walls, doors, columned terraces), tinted by depth from outside. The "Style" button switches to the diagram view.'))
 P(T('4.2 Langkah kerja', '4.2 Workflow'), 'h2')
 table([[T('Langkah', 'Step'), T('Tindakan', 'Action')],
        ['1', T('Pilih templat (klasik, berhadapan, keluarga inti, kosong) atau impor denah survei (JPG/PNG/SVG) melalui Berkas → Impor denah. Atur lebar latar sesuai skala nyata, lalu kunci.', 'Choose a template (classic, facing rows, nuclear family, empty) or import a surveyed plan (JPG/PNG/SVG) via File → Import plan. Set the underlay width to the real scale, then lock it.')],
@@ -398,6 +398,7 @@ table([[T('Istilah', 'Term'), T('Arti', 'Meaning')],
       [5.2, 11.0])
 P(T('Lampiran B. Riwayat Versi', 'Appendix B. Version History'), 'h1')
 table([[T('Versi', 'Version'), T('Tanggal', 'Date'), T('Perubahan', 'Changes')],
+       ['1.3', T('8 Desember 2026', '8 December 2026'), T('Denah bergaya gambar arsitektur: dinding tebal, pintu dengan busur ayun, teras bertiang, tanean berpola paving; gaya diagram tetap tersedia.', 'Architectural plan style: thick walls, doors with swing arcs, columned terraces, paved tanean; the diagram style remains available.')],
        ['1.2', T('8 Desember 2026', '8 December 2026'), T('Palet warna lebih kontras: skala kedalaman terang → gelap, warna fungsi lebih tegas, tulisan putih otomatis pada latar gelap.', 'Higher-contrast palette: light → dark depth scale, stronger function colours, automatic white text on dark fills.')],
        ['1.1.1', T('8 Desember 2026', '8 December 2026'), T('Label denah menyesuaikan ukuran kotak dan zoom, nama panjang dipecah baris, garis akses digambar tepi ke tepi.', 'Plan labels fit their boxes and the zoom level, long names wrap, access lines run edge to edge.')],
        ['1.1', T('8 Desember 2026', '8 December 2026'), T('Istilah diselaraskan dengan kajian Tanean Lanjhang (kobhung, tongghuh, teras, hierarki senioritas); fungsi kamar mandi luar, penampung air, gudang; isian kondisi organisasi ruang (utuh/adaptif/terurai) dan catatan status prinsip ruang (bertahan/berubah/hilang); rujukan dilengkapi.', 'Terms aligned with Tanean Lanjhang studies (kobhung, tongghuh, teras, seniority hierarchy); outdoor bathroom, water reservoir and storehouse functions; compound condition field (intact/adaptive/decomposed) and principle-status notes (retained/changed/lost); references completed.')],

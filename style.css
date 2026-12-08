@@ -110,3 +110,19 @@ figure{margin:12px 0}figcaption{font-size:13px;color:var(--mut);margin-top:6px}
 .ver{border-left:3px solid var(--acc2);padding:4px 0 4px 12px;margin:10px 0}.ver b{display:block}
 @media (max-width:1180px){.layout{grid-template-columns:250px 1fr}.inspect{grid-column:1/-1;position:static}}
 @media (max-width:820px){.work{position:static;height:auto}.pane[data-pane=plan],.pane[data-pane=three]{min-height:560px}.layout{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.gloss{grid-template-columns:1fr}.tabs{margin-left:0}.plan-wrap,.three{min-height:440px}}
+
+/* gaya denah arsitektural */
+#plan .room.arsi rect.body{stroke:none}
+#plan .room.arsi.open rect.body{stroke:#8a7647;stroke-width:.06;stroke-dasharray:.4 .25}
+#plan .room.arsi.porch rect.body{stroke:#1f2937;stroke-width:.04;stroke-dasharray:.25 .15}
+#plan .room .tex{pointer-events:none}
+#plan .room .wall{fill:none;stroke:#111827;stroke-width:.24;stroke-linejoin:miter;pointer-events:none}
+#plan .room .stilt{fill:none;stroke:#111827;stroke-width:.03;stroke-dasharray:.15 .12;pointer-events:none}
+#plan .room .col{fill:#111827;pointer-events:none}
+#plan .room.arsi.sel .wall{stroke:#174ea6}
+#plan .room.arsi.sel rect.body{stroke:#174ea6;stroke-width:.18;stroke-dasharray:none}
+#plan .room.arsi.from rect.body{stroke:#f08a4b;stroke-width:.25;stroke-dasharray:none}
+#plan .gap{stroke:#fbfcfe;stroke-width:.3;pointer-events:none}
+#plan .leaf{stroke:#111827;stroke-width:.05;pointer-events:none}
+#plan .swing{fill:none;stroke:#111827;stroke-width:.03;stroke-dasharray:.12 .08;pointer-events:none}
+#plan .path{stroke:#8a7647;stroke-width:.06;stroke-dasharray:.2 .15;pointer-events:none}

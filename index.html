@@ -7,9 +7,9 @@
 <meta name="description" content="Aplikasi belajar analisis pola tatanan massa dan kedalaman ruang (space syntax) permukiman tradisional Madura Tanean Lanjhang: denah 2D, justified graph, model 3D, tampak, dan uji pola.">
 <meta name="author" content="Pindo Tutuko">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="style.css?v=5">
-<script src="/wp-content/themes/pindotutuko/assets/pt-bridge.js?v=5" defer></script>
-<script src="/wp-content/themes/pindotutuko/assets/pt-cite.js?v=5" defer></script>
+<link rel="stylesheet" href="style.css?v=6">
+<script src="/wp-content/themes/pindotutuko/assets/pt-bridge.js?v=6" defer></script>
+<script src="/wp-content/themes/pindotutuko/assets/pt-cite.js?v=6" defer></script>
 </head>
 <body>
 <header class="top">
@@ -84,6 +84,10 @@
         </div>
         <button id="luarBtn" hidden title="Hubungkan ruang terpilih ke luar">⊕ Luar</button>
         <label class="mini">fungsi baru <select id="newFn"></select></label>
+        <div class="seg" id="styleSeg">
+          <button data-style="denah" class="on" title="Gambar denah arsitektural: dinding, pintu, teras bertiang">Gaya: denah</button>
+          <button data-style="diagram" title="Kotak berwarna penuh">diagram</button>
+        </div>
         <div class="seg" id="colorSeg">
           <button data-color="depth" class="on">Warna: kedalaman</button>
           <button data-color="fn">fungsi</button>
@@ -254,6 +258,7 @@
 
     <div class="pane learn" data-pane="ver"><article>
       <h2>Riwayat versi</h2>
+      <div class="ver"><b>v1.3 · 8 Desember 2026</b>Denah tampil seperti gambar denah rumah (gaya "denah", bawaan): dinding tebal, bukaan pintu dengan daun dan busur ayun pada setiap akses, teras sebagai lantai terbuka bertiang, kobhung dan gudang dengan garis panggung, tanean dan akses masuk berpola paving/rumput. Warna kedalaman/fungsi/integrasi menjadi arsiran tipis. Gaya lama tetap tersedia sebagai "diagram".</div>
       <div class="ver"><b>v1.2 · 8 Desember 2026</b>Palet warna diganti agar lebih kontras: skala kedalaman berurutan terang → gelap (krem, kuning, hijau muda, toska, biru, nila, ungu tua), warna fungsi yang lebih tegas (kobhung hijau tua, rumah terakota, dapur abu-abu batu, kandang cokelat, penampung air biru), dan warna tulisan otomatis putih pada latar gelap.</div>
       <div class="ver"><b>v1.1.1 · 8 Desember 2026</b>Label denah diperbaiki: ukuran teks menyesuaikan kotak ruang, nama panjang dipecah dua baris (misalnya "Rumah 1" / "tongghuh (orang tua)"), kotak sempit ditulis tegak atau diringkas, nama lengkap muncul saat kursor diarahkan; ukuran huruf minimum mengikuti zoom layar; kotak penampung air dan akses masuk pada templat diperbesar; garis akses digambar dari tepi ke tepi sehingga tidak menimpa tulisan.</div>
       <div class="ver"><b>v1.1 · 8 Desember 2026</b>Istilah diselaraskan dengan kajian Tanean Lanjhang: kobhung (langghar), tongghuh, teras sebagai ruang peralihan, rumah (roma), dapur (dapor), kandang (kandhang), akses masuk, hierarki senioritas. Fungsi baru: kamar mandi luar; penampung air dan gudang. Isian baru: kondisi organisasi ruang kompleks (utuh/adaptif/terurai) dan catatan lapangan status prinsip ruang (bertahan/berubah/hilang) di tab Uji pola, ikut tersimpan di proyek dan CSV. Materi Belajar ditambah sembilan elemen kompleks (Setiani dkk., 2022) dan konsep bappa–babbhu–guru–rato; rujukan Safeyah dkk. (2018) dan halaman Sattar dilengkapi.</div>
@@ -271,10 +276,10 @@
 <a class="pt-home-link" id="ptGuideLocal" href="panduan-tanean-lanjeng.pdf" hidden>📘 Panduan</a>
 <div class="toast" id="toast" hidden></div>
 
-<script src="js/templates.js?v=5"></script>
-<script src="js/analysis.js?v=5"></script>
-<script src="js/view3d.js?v=5"></script>
-<script src="js/app.js?v=5"></script>
+<script src="js/templates.js?v=6"></script>
+<script src="js/analysis.js?v=6"></script>
+<script src="js/view3d.js?v=6"></script>
+<script src="js/app.js?v=6"></script>
 <script src="/wp-content/themes/pindotutuko/assets/pt-back.js?v=8" defer></script>
 </body>
 </html>

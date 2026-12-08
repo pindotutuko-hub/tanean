@@ -7,14 +7,14 @@
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var NS = 'http://www.w3.org/2000/svg';
-  var VERSION = '1.2';
+  var VERSION = '1.3';
   var STORE = 'tanean-lanjeng-v1';
 
   var S = { name: '', address: '', north: 0, kondisi: '', prinsip: {}, rooms: [], links: [], underlay: null };
   var KONDISI = [['', '—'], ['utuh', 'Utuh'], ['adaptif', 'Adaptif'], ['terurai', 'Terurai']];
   var PRINSIP = [['tanean', 'Tanean (halaman bersama)'], ['kobhung', 'Kobhung'], ['teras', 'Teras sebagai ruang peralihan'], ['kerabat', 'Pengelompokan rumah berdasarkan kekerabatan'], ['senioritas', 'Hierarki senioritas (posisi rumah)']];
   var STATUS = [['', '—'], ['bertahan', 'Bertahan'], ['berubah', 'Berubah'], ['hilang', 'Hilang']];
-  var ui = { tool: 'select', color: 'depth', sel: null, from: null, snap: 0.5, view: null, tab: 'plan' };
+  var ui = { tool: 'select', color: 'depth', style: 'denah', sel: null, from: null, snap: 0.5, view: null, tab: 'plan' };
   var hist = [], fut = [], AN = null, PT = null, v3 = null;
 
   /* ---------- util ---------- */
@@ -77,6 +77,11 @@
   var svg = $('#plan'), G = {};
   function initSvg() {
     svg.innerHTML = '';
+    var defs = el('defs', {}, svg);
+    var pv = el('pattern', { id: 'pvTanean', patternUnits: 'userSpaceOnUse', width: 1, height: 1 }, defs);
+    el('circle', { cx: 0.25, cy: 0.25, r: 0.045, fill: '#8a7647', opacity: 0.55 }, pv); el('circle', { cx: 0.75, cy: 0.7, r: 0.035, fill: '#8a7647', opacity: 0.45 }, pv);
+    var gr = el('pattern', { id: 'pvGrass', patternUnits: 'userSpaceOnUse', width: 1.2, height: 1.2 }, defs);
+    el('path', { d: 'M0.2 0.5 l0.08 -0.18 l0.08 0.18 M0.8 1.0 l0.08 -0.18 l0.08 0.18', stroke: '#6f8f4e', 'stroke-width': 0.035, fill: 'none', opacity: 0.6 }, gr);
     G.ul = el('g', {}, svg); G.grid = el('g', { class: 'grid' }, svg); G.rooms = el('g', {}, svg);
     G.links = el('g', {}, svg); G.over = el('g', {}, svg); G.north = el('g', { class: 'north' }, svg);
   }
@@ -193,11 +198,22 @@
     G.rooms.innerHTML = ''; G.links.innerHTML = ''; G.over.innerHTML = '';
     S.rooms.forEach(function (r) {
       var f = FN[r.fn] || FN.lainnya, n = AN.nodes[r.id];
-      var col = roomColor(r);
-      var g = el('g', { class: 'room' + (f.h ? '' : ' open') + (isDark(col) ? ' dark' : '') + (ui.sel === r.id ? ' sel' : '') + (ui.from === r.id ? ' from' : ''), 'data-id': r.id }, G.rooms);
-      el('rect', { class: 'body', x: r.x, y: r.y, width: r.w, height: r.h, fill: col }, g);
+      var col = roomColor(r), arsi = ui.style === 'denah', open = !f.h;
+      var fill = arsi ? tint(col, open ? 0.55 : 0.62) : col;
+      var g = el('g', { class: 'room' + (open ? ' open' : '') + (arsi ? ' arsi' : '') + (!arsi && isDark(col) ? ' dark' : '') + (r.fn === 'amper' ? ' porch' : '') + (ui.sel === r.id ? ' sel' : '') + (ui.from === r.id ? ' from' : ''), 'data-id': r.id }, G.rooms);
+      el('rect', { class: 'body', x: r.x, y: r.y, width: r.w, height: r.h, fill: fill }, g);
+      if (arsi && open) el('rect', { class: 'tex', x: r.x, y: r.y, width: r.w, height: r.h, fill: r.fn === 'tanean' ? 'url(#pvTanean)' : 'url(#pvGrass)' }, g);
+      if (arsi && !open) {
+        if (r.fn === 'amper') { // teras: lantai terbuka bertiang
+          var cs = 0.28;
+          [[r.x, r.y], [r.x + r.w - cs, r.y], [r.x, r.y + r.h - cs], [r.x + r.w - cs, r.y + r.h - cs], [r.x + r.w / 2 - cs / 2, r.y + r.h - cs]].forEach(function (c) { el('rect', { class: 'col', x: c[0], y: c[1], width: cs, height: cs }, g); });
+        } else {
+          el('rect', { class: 'wall', x: r.x, y: r.y, width: r.w, height: r.h }, g);
+          if (f.base) el('rect', { class: 'stilt', x: r.x + 0.35, y: r.y + 0.35, width: r.w - 0.7, height: r.h - 0.7 }, g); // panggung
+        }
+      }
       drawLabel(g, r, n);
-      if (r.hadap) { // penanda hadap
+      if (r.hadap && ui.style !== 'denah') { // penanda hadap
         var m = { U: [0, -1], S: [0, 1], T: [1, 0], B: [-1, 0] }[r.hadap];
         if (m) { var cx = r.x + r.w / 2 + m[0] * (r.w / 2 - 0.35), cy = r.y + r.h / 2 + m[1] * (r.h / 2 - 0.35), z = 0.28;
           el('path', { class: 'face', d: 'M' + (cx + m[0] * z) + ' ' + (cy + m[1] * z) + ' L' + (cx - m[1] * z - m[0] * z) + ' ' + (cy + m[0] * z - m[1] * z) + ' L' + (cx + m[1] * z - m[0] * z) + ' ' + (cy - m[0] * z - m[1] * z) + 'Z' }, g); }
@@ -208,15 +224,44 @@
       if (l[0] === 'out' || l[1] === 'out') {
         var r = room(l[0] === 'out' ? l[1] : l[0]); if (!r) return;
         var p = outPoint(r), z = 0.45;
+        if (ui.style === 'denah') doorAt(r, p);
         el('path', { class: 'outdoor', d: 'M' + (p.x + p.dx * 1.4) + ' ' + (p.y + p.dy * 1.4) + ' L' + (p.x + p.dx * 0.2 - p.dy * z) + ' ' + (p.y + p.dy * 0.2 + p.dx * z) + ' L' + (p.x + p.dx * 0.2 + p.dy * z) + ' ' + (p.y + p.dy * 0.2 - p.dx * z) + 'Z' }, G.links);
         var tx = el('text', { class: 'outtxt', x: p.x + p.dx * 2.4, y: p.y + p.dy * 2.4 + 0.25, 'font-size': 0.7 }, G.links); tx.textContent = 'luar';
         return;
       }
       var a = room(l[0]), b = room(l[1]); if (!a || !b) return;
       var s = shared(a, b);
+      if (ui.style === 'denah') {
+        if (s) { doorAt(a, s); doorAt(b, s); }
+        else { var e = edgeLine(a, b); el('line', { class: 'path', x1: e[0], y1: e[1], x2: e[2], y2: e[3] }, G.links); doorAt(a, { x: e[0], y: e[1] }); doorAt(b, { x: e[2], y: e[3] }); }
+        return;
+      }
       if (s) el('circle', { class: 'door', cx: s.x, cy: s.y, r: 0.32 }, G.links);
-      else { var e = edgeLine(a, b); el('line', { class: 'link', x1: e[0], y1: e[1], x2: e[2], y2: e[3] }, G.links); el('circle', { class: 'door', cx: e[2], cy: e[3], r: 0.22 }, G.links); el('circle', { class: 'door', cx: e[0], cy: e[1], r: 0.22 }, G.links); }
+      else { var e2 = edgeLine(a, b); el('line', { class: 'link', x1: e2[0], y1: e2[1], x2: e2[2], y2: e2[3] }, G.links); el('circle', { class: 'door', cx: e2[2], cy: e2[3], r: 0.22 }, G.links); el('circle', { class: 'door', cx: e2[0], cy: e2[1], r: 0.22 }, G.links); }
     });
+  }
+  function tint(c, k) { // campur warna dengan putih (k = porsi putih)
+    var m = /^#([0-9a-f]{6})$/i.exec(c), r, g, b;
+    if (m) { var v = parseInt(m[1], 16); r = v >> 16 & 255; g = v >> 8 & 255; b = v & 255; }
+    else { m = /rgb\((\d+),\s*(\d+),\s*(\d+)\)/.exec(c); if (!m) return c; r = +m[1]; g = +m[2]; b = +m[3]; }
+    var f = function (x) { return Math.round(x + (255 - x) * k); };
+    return 'rgb(' + f(r) + ',' + f(g) + ',' + f(b) + ')';
+  }
+  /* simbol pintu arsitektural: celah dinding + daun pintu + busur ayun ke dalam ruang */
+  function doorAt(r, p) {
+    var f = FN[r.fn] || FN.lainnya; if (!f.h || r.fn === 'amper') return;   // ruang terbuka & teras tanpa daun pintu
+    var dN = Math.abs(p.y - r.y), dS = Math.abs(p.y - (r.y + r.h)), dW = Math.abs(p.x - r.x), dE = Math.abs(p.x - (r.x + r.w));
+    var m = Math.min(dN, dS, dW, dE), side = m === dN ? 'N' : m === dS ? 'S' : m === dW ? 'W' : 'E';
+    var horiz = side === 'N' || side === 'S', len = horiz ? r.w : r.h;
+    var w = Math.min(0.9, len * 0.45);
+    var px = horiz ? Math.max(r.x + w / 2 + 0.15, Math.min(r.x + r.w - w / 2 - 0.15, p.x)) : (side === 'W' ? r.x : r.x + r.w);
+    var py = horiz ? (side === 'N' ? r.y : r.y + r.h) : Math.max(r.y + w / 2 + 0.15, Math.min(r.y + r.h - w / 2 - 0.15, p.y));
+    var t = horiz ? [1, 0] : [0, 1], nIn = { N: [0, 1], S: [0, -1], W: [1, 0], E: [-1, 0] }[side];
+    var H = [px - t[0] * w / 2, py - t[1] * w / 2], E = [px + t[0] * w / 2, py + t[1] * w / 2], L = [H[0] + nIn[0] * w, H[1] + nIn[1] * w];
+    var cr = (L[0] - H[0]) * (E[1] - H[1]) - (L[1] - H[1]) * (E[0] - H[0]);
+    el('line', { class: 'gap', x1: H[0], y1: H[1], x2: E[0], y2: E[1] }, G.links);
+    el('line', { class: 'leaf', x1: H[0], y1: H[1], x2: L[0], y2: L[1] }, G.links);
+    el('path', { class: 'swing', d: 'M' + L[0] + ' ' + L[1] + ' A' + w + ' ' + w + ' 0 0 ' + (cr > 0 ? 1 : 0) + ' ' + E[0] + ' ' + E[1] }, G.links);
   }
 
   /* interaksi denah */
@@ -530,6 +575,7 @@
     $('#northDeg').onchange = function (e) { commit(); S.north = +e.target.value || 0; refresh(); applyView(); };
     $$('.tabs button').forEach(function (b) { b.onclick = function () { setTab(b.getAttribute('data-tab')); }; });
     $$('#toolSeg button').forEach(function (b) { b.onclick = function () { setTool(b.getAttribute('data-tool')); }; });
+    $$('#styleSeg button').forEach(function (b) { b.onclick = function () { ui.style = b.getAttribute('data-style'); $$('#styleSeg button').forEach(function (x) { x.classList.toggle('on', x === b); }); refresh(true); }; });
     $$('#colorSeg button').forEach(function (b) { b.onclick = function () { ui.color = b.getAttribute('data-color'); $$('#colorSeg button').forEach(function (x) { x.classList.toggle('on', x === b); }); refresh(true); }; });
     $('#snapSel').onchange = function (e) { ui.snap = +e.target.value; };
     $('#fitBtn').onclick = fit;
