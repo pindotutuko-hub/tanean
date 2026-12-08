@@ -391,7 +391,7 @@ refs = [
  'Santoso, D. K., &amp; Setyabudi, I. (2025). Memetakan budaya dalam analisis ruang: Memahami ruang komunal pada masyarakat Madura dengan space syntax. <i>TRANSFORM, 4</i>(1), 1–9. https://doi.org/10.30872/transform.v4i1.2846',
  'Sattar, A. (2017). Tanian lanjang: Pola tata ruang dan kekerabatan masyarakat Madura. <i>Sabda: Jurnal Kajian Kebudayaan, 10</i>(2), 38–52. https://ejournal.undip.ac.id/index.php/sabda/article/view/13286',
  'Setiani, S., Setiawan, E., &amp; Huang, W.-C. (2022). Taneyan lanjang shared home gardens and sustainable rural livelihoods of ethnic Madurese in Madura Island, Indonesia. <i>Sustainability, 14</i>(10), 5960. https://doi.org/10.3390/su14105960',
- 'Tutuko, P., &amp; Harsono, H. (2002). <i>Hasil survey pengamatan rumah tradisional Madura – Sampang: Desa Ragung, Kecamatan Torjun dan Kampung Gumedeng, Desa Bancelok, Kecamatan Jrengik</i> [Laporan tugas mata kuliah Arsitektur Nusantara, dosen Prof. Ir. Johan Silas]. Program Pascasarjana Jurusan Teknik Arsitektur, Institut Teknologi Sepuluh Nopember. https://docs.google.com/document/d/1830A69E9CKnp7Ld497yACnUK1Cx9UuXo/edit',
+ 'Tutuko, P., &amp; Harsono, H. (2002). <i>Hasil survey pengamatan rumah tradisional Madura – Sampang: Desa Ragung, Kecamatan Torjun dan Kampung Gumedeng, Desa Bancelok, Kecamatan Jrengik</i> [Laporan tugas mata kuliah Arsitektur Nusantara, dosen Prof. Ir. Johan Silas]. Program Pascasarjana Jurusan Teknik Arsitektur, Institut Teknologi Sepuluh Nopember.',
  'Tulistyantoro, L. (2005). Makna ruang pada tanean lanjang di Madura. <i>Dimensi Interior, 3</i>(2), 137–152.',
 ]
 for r in refs: P(r, 'ref')

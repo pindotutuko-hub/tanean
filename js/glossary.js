@@ -1,6 +1,6 @@
 /* Tanean Lanjhang Depth Calculation — balon penjelasan istilah + rujukan yang dapat diklik
  * Setiap istilah di area teks aplikasi dapat diklik; balon menampilkan penjelasan dan tautan rujukan.
- * Semua rujukan telah diperiksa ke laman penerbit/repositori.
+ * Rujukan terbit diperiksa ke laman penerbit/repositori; laporan tak terbit ditampilkan tanpa tautan.
  * Dibuat oleh Pindo Tutuko
  */
 (function () {
@@ -17,7 +17,7 @@
     santoso: { c: 'Santoso, D. K., & Setyabudi, I. (2025). Memetakan budaya dalam analisis ruang: Memahami ruang komunal pada masyarakat Madura dengan space syntax. TRANSFORM, 4(1), 1–9.', u: 'https://doi.org/10.30872/transform.v4i1.2846' },
     ramadhani: { c: 'Ramadhani, B. S., dkk. (2024). Spatial analysis of Indonesian vernacular houses in three regions towards sustainable architecture development. BICAME 2024, ASSEHR 882, 159–175.', u: 'https://doi.org/10.2991/978-2-38476-329-0_14' },
     asikin: { c: 'Asikin, D., Antariksa, Wulandari, L. D., & Rukmi, W. I. (2020). Space configuration as an adaptation element of Madurese migrant urban settlements in Malang. Journal of Architecture and Urbanism.', u: 'https://doi.org/10.3846/jau.2019.6584' },
-    tutuko02: { c: 'Tutuko, P., & Harsono, H. (2002). Hasil survey pengamatan rumah tradisional Madura – Sampang: Desa Ragung, Kec. Torjun dan Kampung Gumedeng, Desa Bancelok, Kec. Jrengik [Laporan tugas Arsitektur Nusantara, dosen Prof. Ir. Johan Silas]. Program Pascasarjana Teknik Arsitektur, ITS Surabaya.', u: 'https://docs.google.com/document/d/1830A69E9CKnp7Ld497yACnUK1Cx9UuXo/edit' },
+    tutuko02: { c: 'Tutuko, P., & Harsono, H. (2002). Hasil survey pengamatan rumah tradisional Madura – Sampang: Desa Ragung, Kec. Torjun dan Kampung Gumedeng, Desa Bancelok, Kec. Jrengik [Laporan tugas Arsitektur Nusantara, dosen Prof. Ir. Johan Silas]. Program Pascasarjana Teknik Arsitektur, ITS Surabaya.', u: '' },
     safeyah: { c: 'Safeyah, M., Elviana, E., Takarini, N., & Sutejo, A. (2018). The changes of the spatial pattern of tanean lanjang in Kampung Batik Tanjung Bumi. TESA Arsitektur, 16(2), 73–83.', u: 'https://doi.org/10.24167/tesa.v16i2.1123' }
   };
   // k: kunci; t: judul; a: bentuk lain yang dikenali di teks; d: penjelasan; r: rujukan
@@ -108,7 +108,7 @@
     if (cur === el) { close(); return; }
     close(); cur = el; el.classList.add('on');
     pop = document.createElement('div'); pop.className = 'term-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', t.t);
-    var refs = t.r.map(function (k) { var r = REFS[k]; return '<li><a href="' + r.u + '" target="_blank" rel="noopener">' + r.c.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</a></li>'; }).join('');
+    var refs = t.r.map(function (k) { var r = REFS[k], txt = r.c.replace(/&/g, '&amp;').replace(/</g, '&lt;'); return '<li>' + (r.u ? '<a href="' + r.u + '" target="_blank" rel="noopener">' + txt + '</a>' : txt) + '</li>'; }).join('');
     pop.innerHTML = '<button class="tp-x" aria-label="Tutup">×</button><b>' + t.t + '</b>' +
       (t.a.length > 1 ? '<small class="tp-aka">juga: ' + t.a.filter(function (a) { return a.toLowerCase() !== t.t.toLowerCase(); }).slice(0, 4).join(', ') + '</small>' : '') +
       '<p>' + t.d + '</p>' + (refs ? '<div class="tp-h">Rujukan</div><ol>' + refs + '</ol>' : '<p class="tp-n">Istilah aplikasi (catatan peneliti), tanpa rujukan khusus.</p>');
