@@ -1,6 +1,6 @@
 # Tanean Lanjhang Depth Calculation
 
-Aplikasi web belajar dan analisis **pola tatanan massa** dan **kedalaman ruang** (space syntax) permukiman tradisional Madura *tanean lanjhang*. Pendamping aplikasi *Javanese House Depth Calculation* di pindotutuko.id.
+Aplikasi web belajar dan analisis **pola tatanan massa** dan **kedalaman ruang** (space syntax) permukiman tradisional Madura *Tanean Lanjhang*. Pendamping aplikasi *Javanese House Depth Calculation* di pindotutuko.id.
 
 Dibuat oleh Pindo Tutuko.
 

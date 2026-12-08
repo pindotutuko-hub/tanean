@@ -7,10 +7,13 @@
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var NS = 'http://www.w3.org/2000/svg';
-  var VERSION = '1.0.1';
+  var VERSION = '1.1';
   var STORE = 'tanean-lanjeng-v1';
 
-  var S = { name: '', address: '', north: 0, rooms: [], links: [], underlay: null };
+  var S = { name: '', address: '', north: 0, kondisi: '', prinsip: {}, rooms: [], links: [], underlay: null };
+  var KONDISI = [['', '—'], ['utuh', 'Utuh'], ['adaptif', 'Adaptif'], ['terurai', 'Terurai']];
+  var PRINSIP = [['tanean', 'Tanean (halaman bersama)'], ['kobhung', 'Kobhung'], ['teras', 'Teras sebagai ruang peralihan'], ['kerabat', 'Pengelompokan rumah berdasarkan kekerabatan'], ['senioritas', 'Hierarki senioritas (posisi rumah)']];
+  var STATUS = [['', '—'], ['bertahan', 'Bertahan'], ['berubah', 'Berubah'], ['hilang', 'Hilang']];
   var ui = { tool: 'select', color: 'depth', sel: null, from: null, snap: 0.5, view: null, tab: 'plan' };
   var hist = [], fut = [], AN = null, PT = null, v3 = null;
 
@@ -21,6 +24,7 @@
     if (parent) parent.appendChild(e); return e;
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function lab(list, v) { var x = list.find(function (o) { return o[0] === (v || ''); }); return x && v ? x[1] : ''; }
   function f2(v, d) { return v == null || isNaN(v) ? '–' : (+v).toFixed(d == null ? 2 : d); }
   function snap(v) { return Math.round(v / ui.snap) * ui.snap; }
   function toast(msg) { var t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 2600); }
@@ -35,9 +39,9 @@
   function fileBase() { return (S.name || 'tanean').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').toLowerCase() || 'tanean'; }
 
   /* ---------- riwayat (undo/redo) & simpan lokal ---------- */
-  function snapshot() { return JSON.stringify({ name: S.name, address: S.address, north: S.north, rooms: S.rooms, links: S.links }); }
+  function snapshot() { return JSON.stringify({ name: S.name, address: S.address, north: S.north, kondisi: S.kondisi, prinsip: S.prinsip, rooms: S.rooms, links: S.links }); }
   function commit() { hist.push(snapshot()); if (hist.length > 80) hist.shift(); fut = []; updUndo(); }
-  function restore(js) { var o = JSON.parse(js); S.name = o.name; S.address = o.address; S.north = o.north || 0; S.rooms = o.rooms; S.links = o.links; }
+  function restore(js) { var o = JSON.parse(js); S.name = o.name; S.address = o.address; S.north = o.north || 0; S.kondisi = o.kondisi || ''; S.prinsip = o.prinsip || {}; S.rooms = o.rooms; S.links = o.links; }
   function undo() { if (!hist.length) return; fut.push(snapshot()); restore(hist.pop()); ui.sel = null; syncProject(); refresh(); updUndo(); }
   function redo() { if (!fut.length) return; hist.push(snapshot()); restore(fut.pop()); ui.sel = null; syncProject(); refresh(); updUndo(); }
   function updUndo() { $('#undoBtn').disabled = !hist.length; $('#redoBtn').disabled = !fut.length; }
@@ -214,7 +218,7 @@
     var b = $('#inspBody'), r = room(ui.sel);
     if (!r) {
       b.innerHTML = '<p class="small muted">Pilih ruang pada denah untuk mengubah nama, fungsi, ukuran, hadap, urutan senioritas, dan akses.</p>' +
-        '<p class="small muted"><b>Tip:</b> pada templat klasik, putus akses Tanean–Amper 2 lalu hubungkan Amper 2 ke Amper 1. Perhatikan perubahan depth dan integrasi rumah anak.</p>';
+        '<p class="small muted"><b>Tip:</b> pada templat klasik, putus akses Tanean–Teras 2 lalu hubungkan Teras 2 ke Teras 1. Perhatikan perubahan depth dan integrasi rumah anak.</p>';
       return;
     }
     var n = AN.nodes[r.id];
@@ -306,6 +310,8 @@
     rowsData().forEach(function (o) { var n = o.n; L.push([o.name, o.fn, o.area == null ? '' : o.area.toFixed(2), o.hadap, o.urutan, n.conn, n.reachable ? n.depth : '', n.td == null ? '' : n.td, f2(n.md, 4), f2(n.ra, 4), f2(n.rra, 4), f2(n.integ, 4), f2(n.cv, 4)]); });
     L.push([]); L.push(['Proyek', S.name]); L.push(['Lokasi', S.address]); L.push(['k', AN.kReach]); L.push(['Dk', f2(AN.D, 5)]); L.push(['Cincin', AN.rings]);
     L.push(['Skor uji pola', (PT.score * 100).toFixed(0) + '%']);
+    L.push(['Kondisi organisasi ruang', lab(KONDISI, S.kondisi)]);
+    PRINSIP.forEach(function (p) { L.push(['Prinsip: ' + p[1], lab(STATUS, (S.prinsip || {})[p[0]])]); });
     L.push(['Dibuat oleh Pindo Tutuko — Tanean Lanjhang Depth Calculation v' + VERSION]);
     return '﻿' + L.map(function (r) { return r.map(function (v) { v = String(v == null ? '' : v); return /[",;\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\n');
   }
@@ -313,11 +319,14 @@
   /* ---------- uji pola ---------- */
   function drawTests() {
     var ic = { pass: '✓', fail: '✕', warn: '!', info: 'i' };
-    var h = '<h2 style="margin:4px 0">Uji pola tatanan massa tanean lanjhang</h2><p class="small muted">Setiap indikator diturunkan dari literatur (lihat sumber). Status: ✓ sesuai · ! sebagian/variasi · ✕ tidak sesuai · i data belum lengkap. Arah dibaca terhadap panah utara (' + (S.north || 0) + '°).</p>' +
+    var h = '<h2 style="margin:4px 0">Uji pola tatanan massa Tanean Lanjhang</h2><p class="small muted">Setiap indikator diturunkan dari literatur (lihat sumber). Status: ✓ sesuai · ! sebagian/variasi · ✕ tidak sesuai · i data belum lengkap. Arah dibaca terhadap panah utara (' + (S.north || 0) + '°).</p>' +
       '<b>Kesesuaian dengan pola umum: ' + Math.round(PT.score * 100) + '%</b><div class="scorebar"><i style="width:' + (PT.score * 100) + '%"></i></div>';
     PT.tests.forEach(function (t) { h += '<div class="test ' + t.status + '"><span class="ic">' + ic[t.status] + '</span><div><b>' + esc(t.title) + '</b><small>' + esc(t.detail) + '</small></div><span class="src">Sumber: ' + esc(t.src) + '</span></div>'; });
+    h += '<h3 style="margin:18px 0 6px">Catatan lapangan: prinsip organisasi ruang</h3><p class="small muted">Catat kondisi tiap prinsip menurut pengamatan dan wawancara: <b>bertahan</b>, <b>berubah</b>, atau <b>hilang</b>. Isian ini tidak dihitung otomatis; ikut tersimpan di proyek dan CSV.</p><div class="grid4" style="max-width:640px">' +
+      PRINSIP.map(function (p) { return '<label>' + p[1] + '<select data-prinsip="' + p[0] + '">' + STATUS.map(function (o) { return '<option value="' + o[0] + '"' + (((S.prinsip || {})[p[0]] || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>'; }).join('') + '</div>';
     h += '<p class="note small">Skor bukan penilaian mutu permukiman. Permukiman nyata sering berbeda dari pola umum karena lahan, waris, ekonomi, dan perubahan zaman. Gunakan untuk membandingkan kasus dan merumuskan pertanyaan penelitian.</p>';
     $('#tests').innerHTML = h;
+    $$('#tests [data-prinsip]').forEach(function (sl) { sl.onchange = function () { commit(); S.prinsip = Object.assign({}, S.prinsip); S.prinsip[sl.getAttribute('data-prinsip')] = sl.value; saveLocal(); }; });
   }
 
   /* ---------- ringkasan samping ---------- */
@@ -335,12 +344,13 @@
       if (deep.length) s += '<p>Ruang terdalam dari luar (depth ' + AN.maxDepth + '): ' + esc(deep.slice(0, 4).join(', ')) + (deep.length > 4 ? ' dan ' + (deep.length - 4) + ' lainnya' : '') + '.</p>';
       s += AN.rings ? '<p>Graf memiliki ' + AN.rings + ' cincin — ada rute alternatif antarruang (terdistribusi).</p>' : '<p>Graf berbentuk pohon (tanpa cincin) — setiap ruang dicapai lewat satu rute saja, umumnya melalui tanean.</p>';
       var L = S.rooms.filter(function (r) { return r.fn === 'langgar'; })[0];
-      if (L && AN.nodes[L.id].reachable) s += '<p>Langgar berada di depth ' + AN.nodes[L.id].depth + '; ' + (AN.nodes[L.id].depth <= 3 ? 'mudah dicapai tamu dari luar, sesuai perannya menerima tamu laki-laki.' : 'cukup dalam dari luar.') + '</p>';
+      if (L && AN.nodes[L.id].reachable) s += '<p>Kobhung berada di depth ' + AN.nodes[L.id].depth + '; ' + (AN.nodes[L.id].depth <= 3 ? 'mudah dicapai tamu dari luar, sesuai perannya menerima tamu laki-laki.' : 'cukup dalam dari luar.') + '</p>';
       var roma = S.rooms.filter(function (r) { return r.fn === 'rumah' && AN.nodes[r.id].reachable; });
       if (roma.length && L && AN.nodes[L.id].reachable) {
         var md = roma.reduce(function (a, r) { return a + AN.nodes[r.id].depth; }, 0) / roma.length;
-        s += '<p>Rerata depth roma ' + md.toFixed(2) + (md > AN.nodes[L.id].depth ? ' — lebih dalam daripada langgar: ruang perempuan/privat terlindung di balik ruang laki-laki/tamu.' : '.') + '</p>';
+        s += '<p>Rerata depth rumah ' + md.toFixed(2) + (md > AN.nodes[L.id].depth ? ' — lebih dalam daripada kobhung: ruang perempuan/privat terlindung di balik ruang laki-laki/tamu.' : '.') + '</p>';
       }
+      if (S.kondisi) s += '<p>Kondisi organisasi ruang (catatan peneliti): <b>' + lab(KONDISI, S.kondisi) + '</b>.</p>';
       s += '<p>Uji pola tatanan: <b>' + Math.round(PT.score * 100) + '%</b> sesuai pola umum (lihat tab <em>Uji pola</em>).</p>';
       if (AN.unreachable.length) s += '<p class="warn">Belum terhubung: ' + esc(AN.unreachable.map(function (r) { return r.name; }).join(', ')) + '.</p>';
     }
@@ -361,9 +371,9 @@
     if (ui.tab === 'three' && v3) v3.draw();
     saveLocal();
   }
-  function syncProject() { $('#projectName').value = S.name || ''; $('#projectAddress').value = S.address || ''; $('#northDeg').value = S.north || 0; }
+  function syncProject() { $('#projectName').value = S.name || ''; $('#projectAddress').value = S.address || ''; $('#northDeg').value = S.north || 0; $('#kondisiSel').value = S.kondisi || ''; }
   function loadState(o) {
-    S.name = o.name || ''; S.address = o.address || ''; S.north = +o.north || 0;
+    S.name = o.name || ''; S.address = o.address || ''; S.north = +o.north || 0; S.kondisi = o.kondisi || ''; S.prinsip = Object.assign({}, o.prinsip || {});
     S.rooms = (o.rooms || []).map(function (r) { return Object.assign({ hadap: '', urutan: '' }, r); });
     S.links = (o.links || []).slice(); ui.sel = null; ui.from = null;
     syncProject(); refresh(); fit();
@@ -407,9 +417,9 @@
 
   /* ---------- Belajar: kuis & sitasi ---------- */
   var QUIZ = [
-    { q: 'Di sisi mana langgar umumnya diletakkan pada tanean lanjhang?', o: ['ujung barat', 'ujung timur', 'tengah sisi utara', 'tengah sisi selatan'], a: 0 },
-    { q: 'Arah barat → timur pada deret rumah menunjukkan…', o: ['urutan tua → muda', 'urutan kaya → miskin', 'urutan muda → tua', 'tidak bermakna'], a: 0 },
-    { q: 'Pada templat klasik, ruang dengan integrasi tertinggi adalah…', o: ['Tanean', 'Langgar', 'Roma 1', 'Lorong masuk'], a: 0 },
+    { q: 'Di sisi mana kobhung umumnya diletakkan pada Tanean Lanjhang?', o: ['ujung barat', 'ujung timur', 'tengah sisi utara', 'tengah sisi selatan'], a: 0 },
+    { q: 'Dalam hierarki senioritas, arah barat → timur pada deret rumah menunjukkan…', o: ['urutan tua → muda', 'urutan kaya → miskin', 'urutan muda → tua', 'tidak bermakna'], a: 0 },
+    { q: 'Pada templat klasik, ruang dengan integrasi tertinggi adalah…', o: ['Tanean', 'Kobhung', 'Rumah 1', 'Akses masuk'], a: 0 },
     { q: 'Jika k = 8, berapa nilai D_k (dibulatkan 3 desimal)?', o: ['0.328', '0.250', '0.413', '0.182'], a: 0 },
     { q: 'Graf akses tanpa cincin (pohon) berarti…', o: ['setiap ruang hanya dicapai lewat satu rute', 'semua ruang saling terhubung langsung', 'ada ruang yang tak terjangkau', 'integrasi semua ruang sama'], a: 0 }
   ];
@@ -431,7 +441,7 @@
       'BibTeX': '@software{tutuko2026taneanlanjhang,\n  author  = {Tutuko, Pindo},\n  title   = {Tanean Lanjhang Depth Calculation},\n  version = {' + VERSION + '},\n  year    = {2026},\n  url     = {' + url + '},\n  note    = {Aplikasi web, pindotutuko.id}\n}',
       'RIS': 'TY  - COMP\nAU  - Tutuko, Pindo\nTI  - Tanean Lanjhang Depth Calculation\nET  - ' + VERSION + '\nPY  - 2026\nPB  - pindotutuko.id\nUR  - ' + url + '\nER  - '
     };
-    $('#cite').innerHTML = Object.keys(c).map(function (k) { return '<b>' + k + '</b><pre>' + esc(c[k]) + '</pre>'; }).join('') + '<p class="small muted">Saat memakai hasil analisis, kutip juga Hillier &amp; Hanson (1984) untuk rumus sintaksis ruang dan sumber tanean lanjhang yang relevan.</p>';
+    $('#cite').innerHTML = Object.keys(c).map(function (k) { return '<b>' + k + '</b><pre>' + esc(c[k]) + '</pre>'; }).join('') + '<p class="small muted">Saat memakai hasil analisis, kutip juga Hillier &amp; Hanson (1984) untuk rumus sintaksis ruang dan sumber Tanean Lanjhang yang relevan.</p>';
   }
 
   /* ---------- inisialisasi ---------- */
@@ -446,6 +456,8 @@
     $('#newFn').innerHTML = Object.keys(FN).map(function (k) { return '<option value="' + k + '"' + (k === 'rumah' ? ' selected' : '') + '>' + FN[k].label + '</option>'; }).join('');
     $('#projectName').onchange = function (e) { commit(); S.name = e.target.value; saveLocal(); };
     $('#projectAddress').onchange = function (e) { commit(); S.address = e.target.value; saveLocal(); };
+    $('#kondisiSel').innerHTML = KONDISI.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('');
+    $('#kondisiSel').onchange = function (e) { commit(); S.kondisi = e.target.value; refresh(true); };
     $('#northDeg').onchange = function (e) { commit(); S.north = +e.target.value || 0; refresh(); applyView(); };
     $$('.tabs button').forEach(function (b) { b.onclick = function () { setTab(b.getAttribute('data-tab')); }; });
     $$('#toolSeg button').forEach(function (b) { b.onclick = function () { setTool(b.getAttribute('data-tool')); }; });
@@ -459,7 +471,7 @@
     $('#optLabel').onchange = function (e) { v3.opt.labels = e.target.checked; v3.draw(); };
     $('#optWall').oninput = function (e) { v3.opt.wallH = +e.target.value; v3.draw(); };
     $('#optColor').onchange = function (e) { v3.opt.colorOf = e.target.checked ? function (r) { var n = AN.nodes[r.id]; return n && n.reachable ? depthColor(n.depth) : '#cfd4dc'; } : null; v3.draw(); };
-    $('#saveJSON').onclick = function () { download(fileBase() + '.json', JSON.stringify({ app: 'Tanean Lanjhang Depth Calculation', version: VERSION, author: 'Dibuat oleh Pindo Tutuko', name: S.name, address: S.address, north: S.north, rooms: S.rooms, links: S.links }, null, 2), 'application/json'); };
+    $('#saveJSON').onclick = function () { download(fileBase() + '.json', JSON.stringify({ app: 'Tanean Lanjhang Depth Calculation', version: VERSION, author: 'Dibuat oleh Pindo Tutuko', name: S.name, address: S.address, north: S.north, kondisi: S.kondisi, prinsip: S.prinsip, rooms: S.rooms, links: S.links }, null, 2), 'application/json'); };
     $('#saveCSV').onclick = function () { download(fileBase() + '-analisis.csv', csv(), 'text/csv'); };
     $('#savePNG').onclick = savePng;
     $('#printBtn').onclick = function () { setTab('table'); setTimeout(function () { window.print(); }, 200); };
@@ -492,7 +504,8 @@
     window.addEventListener('resize', function () { if (ui.view) applyView(); if (v3 && ui.tab === 'three') v3.draw(); });
     initSvg(); drawQuiz(); drawCite();
     var saved = null; try { saved = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { saved = null; }
-    if (saved && /^Tanean lanjeng (klasik|berhadapan)/.test(saved.name || '')) saved.name = saved.name.replace('Tanean lanjeng', 'Tanean lanjhang'); // migrasi nama v1.0
+    if (saved && /^Tanean (lanjeng|lanjhang) (klasik|berhadapan)/i.test(saved.name || '')) saved.name = saved.name.replace(/^Tanean (lanjeng|lanjhang)/i, 'Tanean Lanjhang'); // migrasi nama v1.0
+    if (saved && saved.rooms) saved.rooms.forEach(function (r) { r.name = String(r.name).replace('Langgar / kobhung', 'Kobhung').replace(/^Roma (\d)/, 'Rumah $1').replace(/^Amper/, 'Teras').replace(/^Dapor/, 'Dapur').replace(/^Kandhang/, 'Kandang').replace(/^Lorong masuk/, 'Akses masuk').replace('tonghuh', 'tongghuh').replace(/^Sumur$/, 'Penampung air'); }); // migrasi istilah v1.1
     loadState(saved && saved.rooms && saved.rooms.length ? saved : TPL.klasik.make());
     if (!saved || !saved.rooms || !saved.rooms.length) { S.name = TPL.klasik.label; syncProject(); }
     requestAnimationFrame(function () { fit(); });

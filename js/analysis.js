@@ -1,6 +1,6 @@
 /* Tanean Lanjhang Depth Calculation — modul analisis
  * Graf akses (access graph) + ukuran sintaksis ruang (Hillier & Hanson, 1984)
- * dan uji pola tatanan massa tanean lanjhang.
+ * dan uji pola tatanan massa Tanean Lanjhang.
  * Dibuat oleh Pindo Tutuko
  */
 (function (root) {
@@ -85,7 +85,7 @@
     return { east: dx * ex + dy * ey, north: dx * nx + dy * ny };
   }
   function centre(r) { return { x: r.x + r.w / 2, y: r.y + r.h / 2 }; }
-  var MASS = { rumah: 1, amper: 1, langgar: 1, dapur: 1, kandang: 1, sumur: 1, lumbung: 1, lainnya: 1 };
+  var MASS = { rumah: 1, amper: 1, langgar: 1, dapur: 1, kandang: 1, sumur: 1, kmluar: 1, lumbung: 1, lainnya: 1 };
 
   function patternTests(state) {
     var rooms = state.rooms || [], N = state.north || 0;
@@ -109,17 +109,17 @@
         'Bentang barat–timur ' + ew.toFixed(1) + ' m, utara–selatan ' + ns.toFixed(1) + ' m.', 'Sattar 2017; Tulistyantoro 2005');
     }
     // 2 langgar ada
-    add('langgar', 'Ada langgar / kobhung', langgar.length ? 'pass' : 'fail',
-      langgar.length ? langgar.length + ' langgar.' : 'Setiap tanean memiliki langgar.', 'Heng & Kusuma 2013; Humaidi 2020');
+    add('langgar', 'Ada kobhung (langghar)', langgar.length ? 'pass' : 'fail',
+      langgar.length ? langgar.length + ' kobhung.' : 'Setiap tanean memiliki kobhung.', 'Heng & Kusuma 2013; Humaidi 2020');
     // 3 langgar di ujung barat
     if (langgar.length && masses.length > 1) {
       var westOf = function (r) { var c = centre(r); return toCompass(c.x, c.y, N).east; };
       var minE = Math.min.apply(null, masses.map(westOf));
       var L = langgar[0], ok = westOf(L) - minE < 0.5;
-      add('langgar-barat', 'Langgar berada di ujung barat', ok ? 'pass' : 'fail',
-        ok ? 'Langgar adalah massa paling barat.' : 'Ada massa lain yang lebih barat dari langgar.', 'Tulistyantoro 2005; Heng & Kusuma 2013');
-      add('langgar-hadap', 'Langgar menghadap timur (punggung ke kiblat)', !L.hadap ? 'info' : (L.hadap === 'T' ? 'pass' : 'fail'),
-        L.hadap ? 'Hadap langgar: ' + hadapName(L.hadap) + '.' : 'Isi atribut "hadap" pada langgar.', 'Hasan 2008; Heng & Kusuma 2013');
+      add('langgar-barat', 'Kobhung berada di ujung barat', ok ? 'pass' : 'fail',
+        ok ? 'Kobhung adalah massa paling barat.' : 'Ada massa lain yang lebih barat dari kobhung.', 'Tulistyantoro 2005; Heng & Kusuma 2013');
+      add('langgar-hadap', 'Kobhung menghadap timur (punggung ke kiblat)', !L.hadap ? 'info' : (L.hadap === 'T' ? 'pass' : 'fail'),
+        L.hadap ? 'Hadap kobhung: ' + hadapName(L.hadap) + '.' : 'Isi atribut "hadap" pada kobhung.', 'Hasan 2008; Heng & Kusuma 2013');
     }
     // 4 rumah di sisi utara tanean, menghadap selatan
     if (tanean && rumah.length) {
@@ -144,9 +144,9 @@
         var arr = rows[k].slice().sort(function (a, b) { var ca = centre(a), cb = centre(b); return toCompass(ca.x, ca.y, N).east - toCompass(cb.x, cb.y, N).east; });
         for (var i = 1; i < arr.length; i++) { tot++; if (+arr[i].urutan < +arr[i - 1].urutan) bad++; }
       });
-      add('urutan', 'Urutan rumah barat → timur mengikuti urutan tua → muda', bad === 0 ? 'pass' : 'fail',
-        bad === 0 ? 'Urutan senioritas konsisten dari barat ke timur.' : bad + ' pasangan rumah bertetangga tidak sesuai urutan.', 'Tulistyantoro 2005; Sattar 2017');
-    } else add('urutan', 'Urutan rumah barat → timur mengikuti urutan tua → muda', 'info', 'Isi atribut "urutan" (1 = tonghuh/tertua) pada minimal dua rumah.', 'Tulistyantoro 2005; Sattar 2017');
+      add('urutan', 'Hierarki senioritas: urutan rumah barat → timur = tua → muda', bad === 0 ? 'pass' : 'fail',
+        bad === 0 ? 'Hierarki senioritas konsisten dari barat ke timur.' : bad + ' pasangan rumah bertetangga tidak sesuai urutan.', 'Tulistyantoro 2005; Sattar 2017');
+    } else add('urutan', 'Hierarki senioritas: urutan rumah barat → timur = tua → muda', 'info', 'Isi atribut "urutan senioritas" (1 = tongghuh/tertua) pada minimal dua rumah.', 'Tulistyantoro 2005; Sattar 2017');
     // 6 dapur & kandang di sisi selatan
     if (tanean && service.length) {
       var south = service.filter(function (r) { return rel(r).north < 0; });
