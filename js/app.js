@@ -7,7 +7,7 @@
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var NS = 'http://www.w3.org/2000/svg';
-  var VERSION = '1.1.1';
+  var VERSION = '1.2';
   var STORE = 'tanean-lanjeng-v1';
 
   var S = { name: '', address: '', north: 0, kondisi: '', prinsip: {}, rooms: [], links: [], underlay: null };
@@ -48,12 +48,20 @@
   function saveLocal() { try { localStorage.setItem(STORE, snapshot()); } catch (e) { /* abaikan */ } }
 
   /* ---------- warna ---------- */
-  var DEPTHC = ['#c4603d', '#e0913b', '#e8c547', '#8cc265', '#3fa98d', '#2b7bb0', '#4b4fa8', '#7a3f98', '#5a2a6e'];
+  // skala kedalaman berurutan terang → gelap (gaya YlGnBu), langkah dibuat lebih tegas
+  var DEPTHC = ['#fff6c9', '#ffd966', '#a8dba8', '#3fb0a9', '#2475b0', '#283c8f', '#2a1f6b', '#1b1146', '#0d0a2b'];
+  function isDark(c) {
+    var m = /^#([0-9a-f]{6})$/i.exec(c), r, g, b;
+    if (m) { var v = parseInt(m[1], 16); r = v >> 16 & 255; g = v >> 8 & 255; b = v & 255; }
+    else { m = /rgb\((\d+),\s*(\d+),\s*(\d+)\)/.exec(c); if (!m) return false; r = +m[1]; g = +m[2]; b = +m[3]; }
+    var L = function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); };
+    return 0.2126 * L(r) + 0.7152 * L(g) + 0.0722 * L(b) < 0.28;
+  }
   function depthColor(d) { return d == null ? '#cfd4dc' : DEPTHC[Math.min(d, DEPTHC.length - 1)]; }
   function integColor(v, lo, hi) {
     if (v == null) return '#cfd4dc';
     var t = hi > lo ? (v - lo) / (hi - lo) : 0.5;
-    var a = [43, 108, 176], b = [232, 197, 71], c = [196, 96, 61], m = t < 0.5 ? [a, b, t * 2] : [b, c, (t - 0.5) * 2];
+    var a = [37, 99, 168], b = [250, 214, 92], c = [190, 40, 40], m = t < 0.5 ? [a, b, t * 2] : [b, c, (t - 0.5) * 2];
     var p = m[0].map(function (x, i) { return Math.round(x + (m[1][i] - x) * m[2]); });
     return 'rgb(' + p.join(',') + ')';
   }
@@ -185,8 +193,9 @@
     G.rooms.innerHTML = ''; G.links.innerHTML = ''; G.over.innerHTML = '';
     S.rooms.forEach(function (r) {
       var f = FN[r.fn] || FN.lainnya, n = AN.nodes[r.id];
-      var g = el('g', { class: 'room' + (f.h ? '' : ' open') + (ui.sel === r.id ? ' sel' : '') + (ui.from === r.id ? ' from' : ''), 'data-id': r.id }, G.rooms);
-      el('rect', { class: 'body', x: r.x, y: r.y, width: r.w, height: r.h, fill: roomColor(r), 'fill-opacity': f.h ? 0.92 : 0.75 }, g);
+      var col = roomColor(r);
+      var g = el('g', { class: 'room' + (f.h ? '' : ' open') + (isDark(col) ? ' dark' : '') + (ui.sel === r.id ? ' sel' : '') + (ui.from === r.id ? ' from' : ''), 'data-id': r.id }, G.rooms);
+      el('rect', { class: 'body', x: r.x, y: r.y, width: r.w, height: r.h, fill: col }, g);
       drawLabel(g, r, n);
       if (r.hadap) { // penanda hadap
         var m = { U: [0, -1], S: [0, 1], T: [1, 0], B: [-1, 0] }[r.hadap];
@@ -416,7 +425,7 @@
     }
     $('#summary').innerHTML = s;
     $('#legend').innerHTML = Object.keys(FN).map(function (k) { return '<span><i style="background:' + FN[k].color + '"></i>' + FN[k].label + '</span>'; }).join('');
-    var ds = ''; for (var d = 0; d <= Math.max(AN.maxDepth, 4); d++) ds += '<span style="background:' + depthColor(d) + '">' + d + '</span>';
+    var ds = ''; for (var d = 0; d <= Math.max(AN.maxDepth, 4); d++) ds += '<span style="background:' + depthColor(d) + ';color:' + (isDark(depthColor(d)) ? '#fff' : '#172033') + '">' + d + '</span>';
     $('#depthscale').innerHTML = ds + '<small>' + (ui.color === 'fn' ? 'mode warna: fungsi (di atas)' : ui.color === 'integ' ? 'mode warna: integrasi (biru = rendah, merah = tinggi)' : 'warna lantai = depth dari luar') + '</small>';
   }
 

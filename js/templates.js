@@ -6,17 +6,17 @@
   'use strict';
   // Istilah diselaraskan dengan kajian Tanean Lanjhang (kobhung, tongghuh, teras, tanean, hierarki senioritas)
   var FN = {
-    tanean:  { label: 'Tanean (halaman bersama)',          color: '#ead9a8', h: 0 },
-    pintu:   { label: 'Akses masuk / lorong',              color: '#d9d3c7', h: 0 },
-    langgar: { label: 'Kobhung / langghar',                color: '#8fbf9a', h: 3.0, base: 0.6 },
-    amper:   { label: 'Teras (peralihan rumah–tanean)',    color: '#f0c6a6', h: 2.7 },
-    rumah:   { label: 'Rumah (roma)',                      color: '#d39a78', h: 3.0 },
-    dapur:   { label: 'Dapur (dapor)',                     color: '#bdb6aa', h: 2.6 },
-    kandang: { label: 'Kandang (kandhang)',                color: '#aaa77f', h: 2.4 },
-    sumur:   { label: 'Penampung air / sumur',             color: '#9fc8d8', h: 1.2 },
-    kmluar:  { label: 'Kamar mandi luar',                  color: '#b7cdd6', h: 2.2 },
-    lumbung: { label: 'Gudang / lumbung',                  color: '#c7b07a', h: 2.4, base: 0.5 },
-    lainnya: { label: 'Lainnya',                           color: '#cfd4dc', h: 2.6 }
+    tanean:  { label: 'Tanean (halaman bersama)',          color: '#f3dd9e', h: 0 },
+    pintu:   { label: 'Akses masuk / lorong',              color: '#cdbfa6', h: 0 },
+    langgar: { label: 'Kobhung / langghar',                color: '#2f7d5b', h: 3.0, base: 0.6 },
+    amper:   { label: 'Teras (peralihan rumah–tanean)',    color: '#f4b183', h: 2.7 },
+    rumah:   { label: 'Rumah (roma)',                      color: '#b4472e', h: 3.0 },
+    dapur:   { label: 'Dapur (dapor)',                     color: '#6b7686', h: 2.6 },
+    kandang: { label: 'Kandang (kandhang)',                color: '#8a6d2f', h: 2.4 },
+    sumur:   { label: 'Penampung air / sumur',             color: '#2f8fbf', h: 1.2 },
+    kmluar:  { label: 'Kamar mandi luar',                  color: '#7ab8d4', h: 2.2 },
+    lumbung: { label: 'Gudang / lumbung',                  color: '#d29a2e', h: 2.4, base: 0.5 },
+    lainnya: { label: 'Lainnya',                           color: '#aab3c0', h: 2.6 }
   };
 
   function R(id, name, fn, x, y, w, h, extra) {
