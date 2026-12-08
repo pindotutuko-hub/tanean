@@ -163,3 +163,9 @@ figure{margin:12px 0}figcaption{font-size:13px;color:var(--mut);margin-top:6px}
 #plan .labels{pointer-events:none}
 #plan .term-pop.side::before{display:none}
 .term-pop.side::before{display:none}
+
+/* 3D three.js */
+.three .v3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.three .v3-labels span{position:absolute;transform:translate(-50%,-100%);font:600 11.5px system-ui;color:#172033;background:#ffffffd9;border:1px solid #17203322;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.three .v3-labels .v3-cap{position:absolute;left:10px;bottom:8px;font:12px system-ui;color:#283246;background:#ffffffcc;border-radius:6px;padding:2px 8px;font-style:normal}
+.three .v3-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:13px system-ui;color:#5d6779;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px}

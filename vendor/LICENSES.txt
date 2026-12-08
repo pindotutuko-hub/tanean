@@ -3,3 +3,4 @@ Pustaka pihak ketiga (dimuat hanya saat ekspor):
 - jsPDF 2.5.1 — MIT License
 - jsPDF-AutoTable 3.8.2 — MIT License
 - JSZip 3.10.1 — MIT License (dual MIT/GPLv3)
+- three.js r147 (three.min.js, OrbitControls.js) — MIT License

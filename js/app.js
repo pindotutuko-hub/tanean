@@ -7,7 +7,7 @@
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var NS = 'http://www.w3.org/2000/svg';
-  var VERSION = '1.6';
+  var VERSION = '1.7';
   var STORE = 'tanean-lanjeng-v1';
 
   var S = { name: '', address: '', north: 0, kondisi: '', prinsip: {}, rooms: [], links: [], underlay: null };
@@ -503,9 +503,16 @@
     refresh(true);
   }
   function initV3() {
-    v3 = new View3D($('#cv3d'), function () { return S; }, FN);
-    v3.onMode = function (m) { $$('#viewSeg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-view') === m); }); };
+    var onMode = function (m) { $$('#viewSeg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-view') === m); }); };
+    var old = v3 && v3.opt;
+    if (window.View3DThree && !initV3.fallback) {
+      v3 = new View3DThree($('#cv3d'), function () { return S; }, FN);
+      v3.onFail = function () { initV3.fallback = true; var c = $('#cv3d'), n = c.cloneNode(false); c.parentNode.replaceChild(n, c); initV3(); v3.draw(); };
+    } else v3 = new View3D($('#cv3d'), function () { return S; }, FN);
+    if (old) Object.assign(v3.opt, old);
+    v3.onMode = onMode;
   }
+  function v3render() { if (!v3) return; if (v3.render && v3.ready) v3.render(); else v3.draw(); }
 
   /* ---------- ekspor gambar ---------- */
   function svgToPng(svgEl, name, w, h) {
@@ -578,7 +585,7 @@
     };
   }
   function savePng() {
-    if (ui.tab === 'three' && v3) { v3.draw(); $('#cv3d').toBlob(function (b) { download(fileBase() + '-3d.png', b); }); return; }
+    if (ui.tab === 'three' && v3) { v3render(); $('#cv3d').toBlob(function (b) { download(fileBase() + '-3d.png', b); }); return; }
     if (ui.tab === 'graph') { var g = $('#jgraph'), vb = g.viewBox.baseVal; svgToPng(g, fileBase() + '-justified-graph.png', vb.width, vb.height); return; }
     svgToPng(svg, fileBase() + '-denah.png', svg.clientWidth || 1000, svg.clientHeight || 640);
   }
@@ -637,7 +644,9 @@
     $('#undoBtn').onclick = undo; $('#redoBtn').onclick = redo;
     $$('#viewSeg button').forEach(function (b) { b.onclick = function () { $$('#viewSeg button').forEach(function (x) { x.classList.toggle('on', x === b); }); if (!v3) initV3(); v3.setView(b.getAttribute('data-view')); }; });
     $('#optRoof').onchange = function (e) { v3.opt.roof = e.target.checked; v3.draw(); };
-    $('#optLabel').onchange = function (e) { v3.opt.labels = e.target.checked; v3.draw(); };
+    $('#optLabel').onchange = function (e) { v3.opt.labels = e.target.checked; v3render(); };
+    $('#optLine').onchange = function (e) { v3.opt.line = e.target.checked; v3.draw(); };
+    $('#optVeg').onchange = function (e) { v3.opt.veg = e.target.checked; v3.draw(); };
     $('#optWall').oninput = function (e) { v3.opt.wallH = +e.target.value; v3.draw(); };
     $('#optColor').onchange = function (e) { v3.opt.colorOf = e.target.checked ? function (r) { var n = AN.nodes[r.id]; return n && n.reachable ? depthColor(n.depth) : '#cfd4dc'; } : null; v3.draw(); };
     $$('.menu > div button, .menu > div input').forEach(function (b) { b.addEventListener(b.tagName === 'INPUT' ? 'change' : 'click', function () { var d = b.closest('details'); if (d) d.open = false; }); });
@@ -673,7 +682,7 @@
       if (e.key === 'Escape') { ui.from = null; ui.sel = null; refresh(); }
       var k = { v: 'select', r: 'draw', c: 'link' }[e.key.toLowerCase()]; if (k && !e.ctrlKey && !e.metaKey) setTool(k);
     });
-    window.addEventListener('resize', function () { if (ui.view) applyView(); if (v3 && ui.tab === 'three') v3.draw(); });
+    window.addEventListener('resize', function () { if (ui.view) applyView(); if (v3 && ui.tab === 'three') v3render(); });
     initSvg(); drawQuiz(); drawCite();
     var saved = null; try { saved = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { saved = null; }
     if (saved && /^Tanean (lanjeng|lanjhang) (klasik|berhadapan)/i.test(saved.name || '')) saved.name = saved.name.replace(/^Tanean (lanjeng|lanjhang)/i, 'Tanean Lanjhang'); // migrasi nama v1.0
@@ -681,7 +690,8 @@
     loadState(saved && saved.rooms && saved.rooms.length ? saved : TPL.klasik.make());
     if (!saved || !saved.rooms || !saved.rooms.length) { S.name = TPL.klasik.label; syncProject(); }
     requestAnimationFrame(function () { fit(); });
-    if (window.ResizeObserver) new ResizeObserver(function () { if (ui.view && ui.tab === 'plan') applyView(); if (v3 && ui.tab === 'three') v3.draw(); }).observe(svg.parentNode);
+    if (window.ResizeObserver) new ResizeObserver(function () { if (ui.view && ui.tab === 'plan') applyView(); if (v3 && ui.tab === 'three') v3render(); }).observe(svg.parentNode);
+    if (window.ResizeObserver) new ResizeObserver(function () { if (v3 && ui.tab === 'three') v3render(); }).observe($('#cv3d').parentNode);
     setTimeout(function () { if (!document.getElementById('ptGuide')) $('#ptGuideLocal').hidden = false; }, 1500);
   }
   function setTool(t) {
